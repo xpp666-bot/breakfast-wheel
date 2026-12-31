@@ -747,7 +747,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     .world-tools .world-btn{flex:1}
   }
 
-  /* ---------- 悬浮小火人伙伴：火焰摇曳、眨眼，可拖动，点开看灵感/功能/聊天 ---------- */
+  /* ---------- 悬浮乌萨奇伙伴：乌萨奇版小火人，摇曳弹跳眨眼、长耳朵摇摆，可拖动，点开看灵感/功能/聊天 ---------- */
   .usagi-buddy{
     position:fixed;right:14px;z-index:60;
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -759,9 +759,9 @@ window.addEventListener("beforeinstallprompt", function(e){
   .usagi-buddy .flame-svg,.ub-head .flame-svg{display:block;overflow:visible}
   .usagi-buddy .flame-svg{
     width:74px;height:88px;margin:0 auto;
-    filter:drop-shadow(0 7px 13px rgba(255,122,26,.42)) drop-shadow(0 0 11px rgba(255,176,58,.5));
+    filter:drop-shadow(0 7px 13px rgba(230,160,20,.4)) drop-shadow(0 0 11px rgba(255,210,62,.55));
   }
-  /* 火焰本体：左右摇曳 + 上下窜动，像真火苗一样 */
+  /* 乌萨奇本体：左右摇曳 + 上下窜动，保留小火人的动效 */
   .flame-body{transform-box:fill-box;transform-origin:50% 96%;animation:flame-sway 1.5s ease-in-out infinite}
   @keyframes flame-sway{
     0%,100%{transform:rotate(-2.6deg) scale(1,1)}
@@ -774,6 +774,11 @@ window.addEventListener("beforeinstallprompt", function(e){
     0%,100%{transform:scale(1,1);opacity:.95}
     50%{transform:scale(.94,1.07);opacity:.85}
   }
+  /* 长耳朵跟着身体摇摆，左右错开半拍 */
+  .usa-ear-l{transform-box:fill-box;transform-origin:72% 100%;animation:usa-ear-l 1.5s ease-in-out infinite}
+  .usa-ear-r{transform-box:fill-box;transform-origin:28% 100%;animation:usa-ear-r 1.5s ease-in-out infinite}
+  @keyframes usa-ear-l{0%,100%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}72%{transform:rotate(-1deg)}}
+  @keyframes usa-ear-r{0%,100%{transform:rotate(5deg)}45%{transform:rotate(-4deg)}72%{transform:rotate(1deg)}}
   .flame-eyes{transform-box:fill-box;transform-origin:center;animation:flame-blink 3.7s ease-in-out infinite}
   @keyframes flame-blink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}}
   .flame-arm-l{transform-box:fill-box;transform-origin:92% 88%;animation:flame-wave-l 1.5s ease-in-out infinite}
@@ -784,7 +789,8 @@ window.addEventListener("beforeinstallprompt", function(e){
   .flame-foot-r{transform-box:fill-box;transform-origin:center;animation:flame-step 1.5s ease-in-out -.75s infinite}
   @keyframes flame-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
   .usagi-buddy.dragging .flame-body{animation-duration:.4s}
-  .usagi-buddy.dragging .flame-arm-l,.usagi-buddy.dragging .flame-arm-r{animation-duration:.45s}
+  .usagi-buddy.dragging .flame-arm-l,.usagi-buddy.dragging .flame-arm-r,
+  .usagi-buddy.dragging .usa-ear-l,.usagi-buddy.dragging .usa-ear-r{animation-duration:.45s}
   .usagi-buddy .ub-tag{
     position:absolute;left:50%;bottom:0;transform:translateX(-50%);
     background:var(--accent);color:#fff;font-size:12px;font-weight:900;line-height:1;
@@ -875,7 +881,7 @@ window.addEventListener("beforeinstallprompt", function(e){
   }
   .ub-head .flame-svg{
     flex:none;width:46px;height:55px;
-    filter:drop-shadow(0 4px 9px rgba(255,122,26,.45)) drop-shadow(0 0 8px rgba(255,176,58,.5));
+    filter:drop-shadow(0 4px 9px rgba(230,160,20,.45)) drop-shadow(0 0 8px rgba(255,210,62,.55));
   }
   .ub-head-text{flex:1;min-width:0}
   .ub-head-text .ub-name{font-size:18px;font-weight:900;line-height:1.3}
@@ -947,7 +953,7 @@ window.addEventListener("beforeinstallprompt", function(e){
   #huangliSection,#pixelSection,#worldSection,#visitsSection{scroll-margin-top:14px}
   @media (prefers-reduced-motion:reduce){
     .usagi-buddy .ub-float,.usagi-buddy.jumping .ub-float,.ub-head .flame-svg,
-    .flame-body,.flame-inner,.flame-eyes,.flame-arm-l,.flame-arm-r,
+    .flame-body,.flame-inner,.flame-eyes,.flame-arm-l,.flame-arm-r,.usa-ear-l,.usa-ear-r,
     .flame-foot-l,.flame-foot-r,
     .ub-heart,.usagi-sheet,.usagi-flash{animation:none}
     .usagi-buddy .ub-hint{transition:none}
@@ -1424,24 +1430,24 @@ window.addEventListener("beforeinstallprompt", function(e){
 
 </div>
 
-<!-- 悬浮小火人伙伴：可拖动，点开看开发灵感、全部功能，还能聊天 -->
+<!-- 悬浮乌萨奇伙伴（乌萨奇版小火人）：可拖动，点开看开发灵感、全部功能，还能聊天 -->
 <button type="button" class="usagi-buddy" id="usagiBuddy" aria-haspopup="dialog" aria-expanded="false"
-  aria-label="小火人伙伴：点开看开发灵感、全部功能和聊天，也可以拖动它">
-  <span class="ub-hint" id="usagiHint" aria-hidden="true">点我呀！🔥</span>
-  <span class="ub-float"><svg class="flame-svg" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><defs><linearGradient id="flameGradA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ffa51f"/><stop offset="1" stop-color="#ffd23e"/></linearGradient><linearGradient id="flameInnerA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#ffe873"/></linearGradient></defs><ellipse class="flame-foot-l" cx="37" cy="105" rx="9.5" ry="5" fill="#e85d04"/><ellipse class="flame-foot-r" cx="63" cy="105" rx="9.5" ry="5" fill="#e85d04"/><g class="flame-body"><path d="M50 3 C53 13 62 20 70 30 C80 42 85 56 82 71 C79 88 66 100 50 100 C34 100 21 88 18 71 C15 56 20 42 30 30 C36 22 43 16 46 8 C47.5 14 49.5 17 52 19 C50.5 13 50 7 50 3 Z" fill="url(#flameGradA)"/><path class="flame-inner" d="M50 34 C56 46 66 52 68 66 C70 80 62 92 50 92 C38 92 30 80 32 66 C34 54 42 46 46 38 C48 42 50 44 52 45 C51 41 50 37 50 34 Z" fill="url(#flameInnerA)"/><g class="flame-arm-l"><path d="M22 70 Q9 66 7 55" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><circle cx="7" cy="53" r="4.6" fill="#ff8c1a"/></g><g class="flame-arm-r"><path d="M78 70 Q91 66 93 55" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><circle cx="93" cy="53" r="4.6" fill="#ff8c1a"/></g><ellipse cx="29" cy="73" rx="6.2" ry="3.7" fill="#ff8fa3" opacity=".8"/><ellipse cx="71" cy="73" rx="6.2" ry="3.7" fill="#ff8fa3" opacity=".8"/><g class="flame-eyes"><ellipse cx="40" cy="64" rx="4.6" ry="6.2" fill="#40260f"/><ellipse cx="60" cy="64" rx="4.6" ry="6.2" fill="#40260f"/><circle cx="41.6" cy="61.4" r="1.7" fill="#fff"/><circle cx="61.6" cy="61.4" r="1.7" fill="#fff"/></g><path d="M44.5 72.5 Q50 79 55.5 72.5 Q50 75.5 44.5 72.5 Z" fill="#7a2d0e"/></g></svg></span>
+  aria-label="乌萨奇伙伴：点开看开发灵感、全部功能和聊天，也可以拖动它">
+  <span class="ub-hint" id="usagiHint" aria-hidden="true">点我呀！🐰</span>
+  <span class="ub-float"><svg class="flame-svg" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><defs><linearGradient id="flameGradA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffc61a"/><stop offset=".55" stop-color="#ffd23e"/><stop offset="1" stop-color="#ffe873"/></linearGradient></defs><ellipse class="flame-foot-l" cx="37" cy="105" rx="9.5" ry="5" fill="#f0a818"/><ellipse class="flame-foot-r" cx="63" cy="105" rx="9.5" ry="5" fill="#f0a818"/><g class="flame-body"><g class="usa-ear-l"><path d="M39 46 C30 36 26.5 17 29.5 6.5 C30.8 1.8 36.8 .8 39.4 5 C43 11 43.4 31 44.5 44 Z" fill="#ffd23e"/><path d="M37.5 40 C32.5 32 30.5 18 32.4 10 C33.2 6.8 36.2 6.2 37.6 9 C39.8 13.5 40 29 40.6 39 Z" fill="#ffb3c1"/></g><g class="usa-ear-r"><path d="M61 46 C70 36 73.5 17 70.5 6.5 C69.2 1.8 63.2 .8 60.6 5 C57 11 56.6 31 55.5 44 Z" fill="#ffd23e"/><path d="M62.5 40 C67.5 32 69.5 18 67.6 10 C66.8 6.8 63.8 6.2 62.4 9 C60.2 13.5 60 29 59.4 39 Z" fill="#ffb3c1"/></g><path d="M50 39 C68.5 39 83 52.5 83 70 C83 88 68 100 50 100 C32 100 17 88 17 70 C17 52.5 31.5 39 50 39 Z" fill="url(#flameGradA)"/><ellipse class="flame-inner" cx="50" cy="85" rx="16.5" ry="12.5" fill="#fff6d8"/><g class="flame-arm-l"><path d="M22 72 Q9 68 7 57" fill="none" stroke="#f5b921" stroke-width="7" stroke-linecap="round"/><circle cx="7" cy="55" r="4.6" fill="#ffd23e"/></g><g class="flame-arm-r"><path d="M78 72 Q91 68 93 57" fill="none" stroke="#f5b921" stroke-width="7" stroke-linecap="round"/><circle cx="93" cy="55" r="4.6" fill="#ffd23e"/></g><ellipse cx="28.5" cy="76" rx="6.4" ry="3.9" fill="#ff8fa3" opacity=".85"/><ellipse cx="71.5" cy="76" rx="6.4" ry="3.9" fill="#ff8fa3" opacity=".85"/><g class="flame-eyes"><ellipse cx="40" cy="67" rx="4.3" ry="5.9" fill="#3a2a12"/><ellipse cx="60" cy="67" rx="4.3" ry="5.9" fill="#3a2a12"/><circle cx="41.6" cy="64.4" r="1.7" fill="#fff"/><circle cx="61.6" cy="64.4" r="1.7" fill="#fff"/></g><path d="M44 75.5 Q50 82.5 56 75.5 Q50 78.8 44 75.5 Z" fill="#8a4b12"/></g></svg></span>
   <span class="ub-hearts" id="usagiHearts" aria-hidden="true"></span>
-  <span class="ub-tag" aria-hidden="true">小火人</span>
+  <span class="ub-tag" aria-hidden="true">乌萨奇</span>
 </button>
 
 <div class="usagi-panel-wrap" id="usagiPanelWrap" hidden>
   <div class="usagi-sheet" role="dialog" aria-modal="true" aria-labelledby="usagiPanelName">
     <div class="ub-head">
-      <svg class="flame-svg" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><defs><linearGradient id="flameGradB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ffa51f"/><stop offset="1" stop-color="#ffd23e"/></linearGradient><linearGradient id="flameInnerB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#ffe873"/></linearGradient></defs><ellipse class="flame-foot-l" cx="37" cy="105" rx="9.5" ry="5" fill="#e85d04"/><ellipse class="flame-foot-r" cx="63" cy="105" rx="9.5" ry="5" fill="#e85d04"/><g class="flame-body"><path d="M50 3 C53 13 62 20 70 30 C80 42 85 56 82 71 C79 88 66 100 50 100 C34 100 21 88 18 71 C15 56 20 42 30 30 C36 22 43 16 46 8 C47.5 14 49.5 17 52 19 C50.5 13 50 7 50 3 Z" fill="url(#flameGradB)"/><path class="flame-inner" d="M50 34 C56 46 66 52 68 66 C70 80 62 92 50 92 C38 92 30 80 32 66 C34 54 42 46 46 38 C48 42 50 44 52 45 C51 41 50 37 50 34 Z" fill="url(#flameInnerB)"/><g class="flame-arm-l"><path d="M22 70 Q9 66 7 55" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><circle cx="7" cy="53" r="4.6" fill="#ff8c1a"/></g><g class="flame-arm-r"><path d="M78 70 Q91 66 93 55" fill="none" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><circle cx="93" cy="53" r="4.6" fill="#ff8c1a"/></g><ellipse cx="29" cy="73" rx="6.2" ry="3.7" fill="#ff8fa3" opacity=".8"/><ellipse cx="71" cy="73" rx="6.2" ry="3.7" fill="#ff8fa3" opacity=".8"/><g class="flame-eyes"><ellipse cx="40" cy="64" rx="4.6" ry="6.2" fill="#40260f"/><ellipse cx="60" cy="64" rx="4.6" ry="6.2" fill="#40260f"/><circle cx="41.6" cy="61.4" r="1.7" fill="#fff"/><circle cx="61.6" cy="61.4" r="1.7" fill="#fff"/></g><path d="M44.5 72.5 Q50 79 55.5 72.5 Q50 75.5 44.5 72.5 Z" fill="#7a2d0e"/></g></svg>
+      <svg class="flame-svg" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><defs><linearGradient id="flameGradB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffc61a"/><stop offset=".55" stop-color="#ffd23e"/><stop offset="1" stop-color="#ffe873"/></linearGradient></defs><ellipse class="flame-foot-l" cx="37" cy="105" rx="9.5" ry="5" fill="#f0a818"/><ellipse class="flame-foot-r" cx="63" cy="105" rx="9.5" ry="5" fill="#f0a818"/><g class="flame-body"><g class="usa-ear-l"><path d="M39 46 C30 36 26.5 17 29.5 6.5 C30.8 1.8 36.8 .8 39.4 5 C43 11 43.4 31 44.5 44 Z" fill="#ffd23e"/><path d="M37.5 40 C32.5 32 30.5 18 32.4 10 C33.2 6.8 36.2 6.2 37.6 9 C39.8 13.5 40 29 40.6 39 Z" fill="#ffb3c1"/></g><g class="usa-ear-r"><path d="M61 46 C70 36 73.5 17 70.5 6.5 C69.2 1.8 63.2 .8 60.6 5 C57 11 56.6 31 55.5 44 Z" fill="#ffd23e"/><path d="M62.5 40 C67.5 32 69.5 18 67.6 10 C66.8 6.8 63.8 6.2 62.4 9 C60.2 13.5 60 29 59.4 39 Z" fill="#ffb3c1"/></g><path d="M50 39 C68.5 39 83 52.5 83 70 C83 88 68 100 50 100 C32 100 17 88 17 70 C17 52.5 31.5 39 50 39 Z" fill="url(#flameGradB)"/><ellipse class="flame-inner" cx="50" cy="85" rx="16.5" ry="12.5" fill="#fff6d8"/><g class="flame-arm-l"><path d="M22 72 Q9 68 7 57" fill="none" stroke="#f5b921" stroke-width="7" stroke-linecap="round"/><circle cx="7" cy="55" r="4.6" fill="#ffd23e"/></g><g class="flame-arm-r"><path d="M78 72 Q91 68 93 57" fill="none" stroke="#f5b921" stroke-width="7" stroke-linecap="round"/><circle cx="93" cy="55" r="4.6" fill="#ffd23e"/></g><ellipse cx="28.5" cy="76" rx="6.4" ry="3.9" fill="#ff8fa3" opacity=".85"/><ellipse cx="71.5" cy="76" rx="6.4" ry="3.9" fill="#ff8fa3" opacity=".85"/><g class="flame-eyes"><ellipse cx="40" cy="67" rx="4.3" ry="5.9" fill="#3a2a12"/><ellipse cx="60" cy="67" rx="4.3" ry="5.9" fill="#3a2a12"/><circle cx="41.6" cy="64.4" r="1.7" fill="#fff"/><circle cx="61.6" cy="64.4" r="1.7" fill="#fff"/></g><path d="M44 75.5 Q50 82.5 56 75.5 Q50 78.8 44 75.5 Z" fill="#8a4b12"/></g></svg>
       <div class="ub-head-text">
-        <div class="ub-name" id="usagiPanelName">小火人来啦，呼呼！</div>
+        <div class="ub-name" id="usagiPanelName">乌萨奇来啦，呀哈！</div>
         <div class="ub-sub">拖动我可以换位置 · 聊天就在页面里回答，不用联网、不用 VPN</div>
       </div>
-      <button type="button" class="ub-close" id="usagiClose" aria-label="关掉小火人面板">✕</button>
+      <button type="button" class="ub-close" id="usagiClose" aria-label="关掉乌萨奇面板">✕</button>
     </div>
     <div class="ub-scroll" id="usagiScroll">
       <div class="ub-story">
@@ -1462,8 +1468,9 @@ window.addEventListener("beforeinstallprompt", function(e){
         <li><span class="ub-log-date">2026-12-31</span><b>PWA 安装</b> <span class="ub-log-sub">—— 装到手机桌面，乌萨奇图标点开全屏，像 App 一样用。</span></li>
         <li><span class="ub-log-date">2026-12-31</span><b>像素图库</b> <span class="ub-log-sub">—— 140 万张免费像素小图，中英文都能搜，免费下载做头像贴纸。</span></li>
         <li><span class="ub-log-date">2026-12-31</span><b>世界地图</b> <span class="ub-log-sub">—— 拖动缩放逛世界，搜城市、定位我，点热门城市飞过去看当地时间。</span></li>
-        <li><span class="ub-log-date">2027-01-01</span><b>乌萨奇小助手</b> <span class="ub-log-sub">—— 就是我啦！可以拖着我到处跑，点我能看开发灵感、更新日志和全部功能，还能直接和我聊天，不用 VPN、大陆也能正常用。呼呼！</span></li>
+        <li><span class="ub-log-date">2027-01-01</span><b>乌萨奇小助手</b> <span class="ub-log-sub">—— 就是我啦！可以拖着我到处跑，点我能看开发灵感、更新日志和全部功能，还能直接和我聊天，不用 VPN、大陆也能正常用。呀哈！</span></li>
         <li><span class="ub-log-date">2027-01-01</span><b>小火人变身</b> <span class="ub-log-sub">—— 悬浮小助手从乌萨奇换成了橙黄色小火苗：火焰会摇曳、会眨眼，拖动时还会倾斜，点它冒火花和爱心。开发灵感、更新日志、全部功能和聊天都在，陪你继续决定吃什么！</span></li>
+        <li><span class="ub-log-date">2027-01-01</span><b>乌萨奇版小火人</b> <span class="ub-log-sub">—— 小助手换回乌萨奇的样子啦：黄色长耳朵摇摇摆摆、圆脸腮红、小手小脚，保留小火人摇曳弹跳眨眼的动效，拖动还会倾斜，点它冒爱心。聊天也变成乌萨奇口吻：呀哈——！</span></li>
       </ol>
 
       <p class="ub-sec-lab">🧭 全部功能，点一下就带你过去</p>
@@ -1482,9 +1489,9 @@ window.addEventListener("beforeinstallprompt", function(e){
         <button type="button" class="ub-feature" data-target="savebar"><span class="ub-f-icon" aria-hidden="true">💾</span><span><span class="ub-f-name">下载单文件版</span><span class="ub-f-sub">存到手机，离线也能转</span></span></button>
       </div>
 
-      <p class="ub-sec-lab">💬 和小火人聊天</p>
+      <p class="ub-sec-lab">💬 和乌萨奇聊天</p>
       <div class="ub-chat-log" id="usagiChatLog" aria-live="polite">
-        <div class="ub-msg usagi" id="usagiGreeting">呼呼！我是小火人 🔥 不知道吃什么、想看天气运势，或者就是想找我玩，都可以直接跟我说哦！</div>
+        <div class="ub-msg usagi" id="usagiGreeting">呀哈！我是乌萨奇 🐰 不知道吃什么、想看天气运势，或者就是想找我玩，都可以直接跟我说哦！</div>
       </div>
       <div class="ub-quick" id="usagiQuick">
         <button type="button" data-q="今天吃什么？">🍳 今天吃什么？</button>
@@ -1496,7 +1503,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     </div>
     <form class="ub-input-row" id="usagiChatForm">
       <input class="ub-input" id="usagiChatInput" type="text" enterkeyhint="send" autocomplete="off"
-        maxlength="120" placeholder="跟小火人说点什么…" aria-label="跟小火人聊天，输入你想说的话">
+        maxlength="120" placeholder="跟乌萨奇说点什么…" aria-label="跟乌萨奇聊天，输入你想说的话">
       <button class="ub-send" type="submit">发送</button>
     </form>
   </div>
@@ -4302,7 +4309,7 @@ window.addEventListener("beforeinstallprompt", function(e){
         if (cLocateBtn) cLocateBtn.textContent = "📍 定位我";
         var cSearchBtn = clone.querySelector("#worldSearchBtn");
         if (cSearchBtn) cSearchBtn.textContent = "🔍 搜";
-        /* 小火人小助手：单文件版回到默认位置、面板关好、聊天清空 */
+        /* 乌萨奇小助手：单文件版回到默认位置、面板关好、聊天清空 */
         clone.removeAttribute("style");
         var cBuddy = clone.querySelector("#usagiBuddy");
         if (cBuddy){
@@ -4311,14 +4318,14 @@ window.addEventListener("beforeinstallprompt", function(e){
           cBuddy.setAttribute("aria-expanded", "false");
         }
         var cHint = clone.querySelector("#usagiHint");
-        if (cHint){ cHint.textContent = "点我呀！🔥"; cHint.className = "ub-hint"; }
+        if (cHint){ cHint.textContent = "点我呀！🐰"; cHint.className = "ub-hint"; }
         var cHearts = clone.querySelector("#usagiHearts");
         if (cHearts) cHearts.innerHTML = "";
         var cPanel = clone.querySelector("#usagiPanelWrap");
         if (cPanel) cPanel.setAttribute("hidden", "");
         var cChatLog = clone.querySelector("#usagiChatLog");
         if (cChatLog) cChatLog.innerHTML =
-          "<div class=\"ub-msg usagi\" id=\"usagiGreeting\">呼呼！我是小火人 🔥 不知道吃什么、想看天气运势，或者就是想找我玩，都可以直接跟我说哦！</div>";
+          "<div class=\"ub-msg usagi\" id=\"usagiGreeting\">呀哈！我是乌萨奇 🐰 不知道吃什么、想看天气运势，或者就是想找我玩，都可以直接跟我说哦！</div>";
         var cChatInput = clone.querySelector("#usagiChatInput");
         if (cChatInput) cChatInput.value = "";
         var cWeatherFoot = clone.querySelector("#weatherFoot");
@@ -4806,7 +4813,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     }
   })();
 
-  /* ================= 悬浮小火人伙伴：拖动 + 灵感/日志/功能 + 本地聊天 =================
+  /* ================= 悬浮乌萨奇伙伴（乌萨奇版小火人）：拖动 + 灵感/日志/功能 + 本地聊天 =================
      聊天是纯本地关键词回复，不发任何网络请求，不用 VPN、大陆可直接用。 */
   (function(){
     var buddy = document.getElementById("usagiBuddy");
@@ -4834,7 +4841,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     /* ---------- 冒爱心 + 跳一下 ---------- */
     function burstHearts(){
       if (reduced || !heartsBox) return;
-      var glyphs = ["🔥","✨","💛","🔥","🩷"];
+      var glyphs = ["💛","✨","🩷","⭐","💛"];
       for (var i = 0; i < 5; i++){
         (function(i){
           var s = document.createElement("span");
@@ -4912,7 +4919,7 @@ window.addEventListener("beforeinstallprompt", function(e){
       var h = beijingHour();
       var when = h < 6 ? "夜深啦，还没睡呀" : h < 10 ? "早上好呀" :
         h < 14 ? "中午好呀" : h < 18 ? "下午好呀" : h < 23 ? "晚上好呀" : "夜深啦";
-      return "呼呼！" + when + "，我是小火人 🔥 不知道吃什么、想看天气运势，" +
+      return "呀哈！" + when + "，我是乌萨奇 🐰 不知道吃什么、想看天气运势，" +
         "或者就是想找我玩，都可以直接跟我说哦！上面的更新日志记着这个网站一步步长大的样子。";
     }
     function openPanel(){
@@ -4962,7 +4969,7 @@ window.addEventListener("beforeinstallprompt", function(e){
           }
         } else {
           window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-          sayBubble("这个已经装好啦，呼呼！🔥", 3000);
+          sayBubble("这个已经装好啦，呀哈！🐰", 3000);
         }
       }, 80);
     });
@@ -5003,7 +5010,7 @@ window.addEventListener("beforeinstallprompt", function(e){
       if (wasDrag){
         savePos();
         jump(); burstHearts();
-        sayBubble(pick(["呼！这里也不错 🔥","呼呼，换个位置看风景！","好啦，我就待这儿啦 💛","嘿嘿，拖我好玩吧？"]));
+        sayBubble(pick(["呀哈！这里也不错 🐰","乌拉乌拉，换个位置看风景！","好啦，我就待这儿啦 💛","嘿嘿，拖我好玩吧？"]));
       } else {
         jump(); burstHearts();
         setTimeout(openPanel, reduced ? 0 : 380);
@@ -5020,7 +5027,7 @@ window.addEventListener("beforeinstallprompt", function(e){
 
     /* 刚打开页面时冒个泡，告诉她可以点我 */
     setTimeout(function(){
-      if (!panelOpen) sayBubble("点我呀！🔥", 4200);
+      if (!panelOpen) sayBubble("点我呀！🐰", 4200);
     }, 900);
 
     /* ---------- 聊天：纯本地回复 ---------- */
@@ -5047,8 +5054,8 @@ window.addEventListener("beforeinstallprompt", function(e){
       while (b === a && guard++ < 8) b = pick(foods);
       var label = MEALS[key].label;
       return pick([
-        "呼呼！" + label + "就吃「" + a + "」吧 🍽️ 不服气的话去转盘转一下，转到啥吃啥，转完还能跳高德找店、去淘宝闪购点外卖哦！",
-        "呼——我掐指一算，今天" + label + "和「" + a + "」最配！备选是「" + b + "」，二选一不许再纠结啦 🔥",
+        "呀哈！" + label + "就吃「" + a + "」吧 🍽️ 不服气的话去转盘转一下，转到啥吃啥，转完还能跳高德找店、去淘宝闪购点外卖哦！",
+        "乌拉——我掐指一算，今天" + label + "和「" + a + "」最配！备选是「" + b + "」，二选一不许再纠结啦 🐰",
         "肚子说它想吃「" + a + "」！吃完记得来打卡，图鉴又能多亮一格 💛"
       ]);
     }
@@ -5066,7 +5073,7 @@ window.addEventListener("beforeinstallprompt", function(e){
       else if ((w.cond || "").indexOf("晴") >= 0) advice = "天气不错，适合出门晒晒太阳 ☀️";
       if (w.temp <= 5) advice += " 气温低，多穿点别冻着 🧣";
       else if (w.temp >= 30) advice += " 有点热，记得防晒多喝水 🧊";
-      return "呼呼！" + (place && place !== "定位中…" ? place + "现在" : "你那边现在") +
+      return "呀哈！" + (place && place !== "定位中…" ? place + "现在" : "你那边现在") +
         (w.cond || "") + "，" + Math.round(w.temp) + "°C" +
         (w.high !== null && w.high !== undefined ? "，今天最高 " + Math.round(w.high) + "°、最低 " + Math.round(w.low) + "°" : "") +
         "。" + advice;
@@ -5075,17 +5082,17 @@ window.addEventListener("beforeinstallprompt", function(e){
       var f = (typeof fortuneOfToday === "function") ? fortuneOfToday() : null;
       var yi = (typeof hlState !== "undefined" && hlState.yi.length) ? hlState.yi.join("、") : "";
       var ji = (typeof hlState !== "undefined" && hlState.ji.length) ? hlState.ji.join("、") : "";
-      var text = "呼！今日运势签是「" + (f ? f.level : "大吉") + "」" +
+      var text = "呀哈！今日运势签是「" + (f ? f.level : "大吉") + "」" +
         (f ? "，幸运色是" + f.color + "，幸运食物是「" + f.food + "」" : "") + " 🌟";
       if (yi) text += "\n黄历上今天宜：" + yi + (ji ? "；忌：" + ji : "") + "。";
       if (typeof hlAdviceText === "function") text += "\n今日建议：" + hlAdviceText();
-      text += "\n想摇签筒的话，去「乌萨奇乐园」找我玩呀 🔥";
+      text += "\n想摇签筒的话，去「乌萨奇乐园」找我玩呀 🐰";
       return text;
     }
     function replyFor(raw){
       var text = (raw || "").trim();
       var t = text.toLowerCase();
-      if (!text) return "呼呼？你什么都没说，我火苗竖起来等你呢 🔥";
+      if (!text) return "呀哈？你什么都没说，我耳朵竖起来等你呢 🐰";
       if (/吃什么|吃啥|饿|推荐|早餐|午餐|晚餐|夜宵|早饭|午饭|晚饭|干饭|美食/.test(t)) return foodReply(t);
       if (/天气|下雨|下雪|冷不冷|热不热|穿什么|带伞|温度|几度/.test(t)) return weatherReply();
       if (/黄历|运势|宜忌|幸运|抽签|签筒|吉凶|冲煞|财神/.test(t)) return fortuneReply();
@@ -5094,9 +5101,9 @@ window.addEventListener("beforeinstallprompt", function(e){
       if (/地图|世界|城市|巴黎|东京|纽约/.test(t))
         return "想逛世界啦 🌍 点功能清单里的「世界地图」，能拖动缩放、搜城市，还能看地球另一边现在几点！";
       if (/像素|图片|头像|贴纸|表情包/.test(t))
-        return "像素小图超可爱的 🎨 点功能清单里的「像素图库」，140 万张免费搜，搜「火焰」说不定能找到我哦！";
+        return "像素小图超可爱的 🎨 点功能清单里的「像素图库」，140 万张免费搜，搜「兔子」说不定能找到我哦！";
       if (/盲盒|抽卡|乐园|挑战|拍拍/.test(t))
-        return "来乌萨奇乐园玩呀 🔥 有运势签、盲盒抽卡、拍拍乌萨奇冒爱心，还有每日小挑战。点功能清单里的「乌萨奇乐园」就到啦！";
+        return "来乌萨奇乐园玩呀 🐰 有运势签、盲盒抽卡、拍拍乌萨奇冒爱心，还有每日小挑战。点功能清单里的「乌萨奇乐园」就到啦！";
       if (/打卡|图鉴|日历|农历/.test(t))
         return "打卡在「打卡日历」里 ✅ 转一次早餐转盘就自动记上啦，16 样早餐图鉴等你集齐，中国日历还能看农历和节气。";
       if (/安装|app|桌面|下载/.test(t))
@@ -5104,63 +5111,63 @@ window.addEventListener("beforeinstallprompt", function(e){
       if (/灵感|为什么做|谁做|开发|创作|故事|更新|日志|新功能/.test(t))
         return "嘿嘿，这个网站的故事是这样的 💛\n她每天总不知道吃什么，于是我就亲手给她开发了这个网站。部署过程中灵感不断，又陆续加上了很多有趣的功能。\n上面有完整的更新日志，从三餐转盘到我这个小助手，一步步都记着呢！";
       if (/功能|能干嘛|会什么|有什么|介绍|帮助|怎么用/.test(t))
-        return "我会的超多，呼呼！🎡 三餐转盘定吃什么、🛵 高德和淘宝闪购找店点外卖、🌤️ 当地天气、🚻 附近便民、" +
-          "🔥 乌萨奇乐园、📜 今日黄历、🎨 像素图库、🌍 世界地图、✅ 打卡日历、👀 访问记录、📱 PWA 安装。\n" +
+        return "我会的超多，呀哈！🎡 三餐转盘定吃什么、🛵 高德和淘宝闪购找店点外卖、🌤️ 当地天气、🚻 附近便民、" +
+          "🐰 乌萨奇乐园、📜 今日黄历、🎨 像素图库、🌍 世界地图、✅ 打卡日历、👀 访问记录、📱 PWA 安装。\n" +
           "上面的功能清单点一下，我就带你过去！";
       if (/夸夸|夸我|可爱|喜欢你|爱你|棒|厉害|聪明/.test(t))
         return pick([
-          "呼呼——！你今天也超可爱的，眼睛亮亮的，像刚出炉的小面包 🍞💛",
-          "呼呼！你认真生活的样子最帅气啦，小火人给你疯狂打 call 📣🔥",
-          "嘿嘿，被你夸得火苗都旺了……你才是全世界最值得被喜欢的人 💗"
+          "呀哈——！你今天也超可爱的，眼睛亮亮的，像刚出炉的小面包 🍞💛",
+          "乌拉乌拉！你认真生活的样子最帅气啦，乌萨奇给你疯狂打 call 📣🐰",
+          "嘿嘿，被你夸得耳朵都翘起来了……你才是全世界最值得被喜欢的人 💗"
         ]);
       if (/累|难过|不开心|伤心|哭|压力|烦|焦虑|emo|失眠|睡不着/.test(t))
         return pick([
-          "呜……抱抱你 🔥💛 累了就先歇一会儿，吃点好吃的，小火人陪你慢慢来，一切都会好起来的。",
-          "呼呼！把烦恼甩甩掉，我帮你一起甩 🌀 今天先对自己好一点，剩下的明天再说。",
-          "你已经很努力啦，真的。喝口水、深呼吸，小火人在旁边给你挥手加油 🌟"
+          "呜……抱抱你 🐰💛 累了就先歇一会儿，吃点好吃的，乌萨奇陪你慢慢来，一切都会好起来的。",
+          "呀哈！把烦恼甩甩掉，我帮你一起甩 🌀 今天先对自己好一点，剩下的明天再说。",
+          "你已经很努力啦，真的。喝口水、深呼吸，乌萨奇在旁边给你挥手加油 🌟"
         ]);
       if (/笑话|讲个|逗我/.test(t))
         return pick([
-          "为什么小火人不怕迷路？因为它走到哪儿都喊「呼呼」，大家都听得见 😆",
-          "转盘为什么不会纠结？因为它转完就躺平：转到啥吃啥，呼呼！🎡",
+          "为什么乌萨奇不怕迷路？因为它走到哪儿都喊「呀哈」，大家都听得见 😆",
+          "转盘为什么不会纠结？因为它转完就躺平：转到啥吃啥，呀哈！🎡",
           "小笼包去看医生，医生说：你这是……皮薄馅大，太实在啦 🥟"
         ]);
       if (/几点|时间|日期|今天几号|星期/.test(t)){
         var now = new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",
           month:"long",day:"numeric",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
-        return "现在是北京时间 " + now + " 🕐 页面最上面有带秒数的时钟哦，呼呼！";
+        return "现在是北京时间 " + now + " 🕐 页面最上面有带秒数的时钟哦，呀哈！";
       }
       if (/你好|哈喽|hello|hi|在吗|早上好|中午好|下午好|晚上好|早安|晚安/.test(t)){
-        if (/晚安/.test(t)) return "晚安呀 🌙 做个有好吃的梦，明天早餐转盘见，小火人守着你睡。";
+        if (/晚安/.test(t)) return "晚安呀 🌙 做个有好吃的梦，明天早餐转盘见，乌萨奇守着你睡。";
         return pick([
-          "呼呼！你好呀 🔥 今天想吃什么？问我或者去转盘转一下都行！",
-          "呼——你来啦！想看天气、运势，还是让我夸夸你？💛",
-          "嘿嘿，在呢在呢！火苗竖起来听你说 🔥"
+          "呀哈！你好呀 🐰 今天想吃什么？问我或者去转盘转一下都行！",
+          "乌拉——你来啦！想看天气、运势，还是让我夸夸你？💛",
+          "嘿嘿，在呢在呢！耳朵竖起来听你说 🐰"
         ]);
       }
       if (/谢谢|感谢|辛苦了/.test(t))
-        return "不客气呀，呼呼！💛 能陪着你就是小火人最开心的事啦。";
+        return "不客气呀，呀哈！💛 能陪着你就是乌萨奇最开心的事啦。";
       if (/再见|拜拜|bye|走了/.test(t))
-        return "拜拜啦 👋 我就在右下角等你，想我了就点我，或者拖着我玩。呼呼！";
+        return "拜拜啦 👋 我就在右下角等你，想我了就点我，或者拖着我玩。呀哈！";
       if (/小火人|火焰|火苗|乌萨奇|呀哈|乌拉|兔子/.test(t))
         return pick([
-          "呼呼——！！！（小火人兴奋地蹦了起来）🔥✨",
-          "呼呼！叫我干嘛，想我啦？💛",
-          "嘿嘿，就是我，天下第一可爱的小火人！问我吃什么、天气、运势都可以哦。"
+          "呀哈——！！！（乌萨奇兴奋地蹦了起来，耳朵摇摇摆摆）🐰✨",
+          "乌拉！叫我干嘛，想我啦？💛",
+          "嘿嘿，就是我，天下第一可爱的乌萨奇！问我吃什么、天气、运势都可以哦。"
         ]);
       if (/你是谁|你叫什么|名字/.test(t))
-        return "我是小火人，这个网站的小助手 🔥 专门陪她决定吃什么、看天气运势、找附近的好地方。呼呼！";
+        return "我是乌萨奇，这个网站的小助手 🐰 专门陪她决定吃什么、看天气运势、找附近的好地方。呀哈！";
       return pick([
-        "呼呼！你说的我都记在小本本上啦 📒 你可以问我「今天吃什么」「天气怎么样」「今日运势」，或者让我夸夸你 💛",
-        "呼——这个问题有点深奥，小火人的火苗转了三圈 🌀 不过吃的、天气、运势、附近便民，我都门儿清！",
-        "嘿嘿，我听懂啦（假装的）🔥 要不我们先决定一顿好吃的？问我「今天吃什么」试试！"
+        "呀哈！你说的我都记在小本本上啦 📒 你可以问我「今天吃什么」「天气怎么样」「今日运势」，或者让我夸夸你 💛",
+        "乌拉——这个问题有点深奥，乌萨奇的耳朵转了三圈 🌀 不过吃的、天气、运势、附近便民，我都门儿清！",
+        "嘿嘿，我听懂啦（假装的）🐰 要不我们先决定一顿好吃的？问我「今天吃什么」试试！"
       ]);
     }
     function ask(text){
       text = (text || "").trim();
       if (!text) return;
       addMsg(text, "me");
-      var typing = addMsg("小火人思考中…", "usagi typing");
+      var typing = addMsg("乌萨奇思考中…", "usagi typing");
       setTimeout(function(){
         typing.className = "ub-msg usagi";
         typing.textContent = replyFor(text);
