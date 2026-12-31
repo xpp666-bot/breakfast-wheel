@@ -959,6 +959,128 @@ window.addEventListener("beforeinstallprompt", function(e){
     .usagi-buddy .ub-hint{transition:none}
   }
 
+  /* ---------- 神级小游戏（抖音五站站内版） ---------- */
+  .gm-grid{display:grid;gap:14px}
+  .gm-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 14px;overflow:hidden}
+  .gm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 6px}
+  .gm-head h3{font-size:17.5px;margin:0}
+  .gm-badge{background:var(--chip);border:1.5px solid var(--line);color:var(--accent);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+  .gm-intro{margin:0 2px 12px;font-size:13px;color:var(--muted);line-height:1.65}
+  .gm-btn{border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:800;line-height:1.3;background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(240,125,46,.4)}
+  .gm-btn:active{transform:scale(.97)}
+  .gm-btn.ghost{background:var(--chip);color:var(--accent);border:1.5px solid var(--line);box-shadow:none}
+  .gm-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  .gm-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
+  .gm-stage{position:relative;border-radius:16px;background:var(--chip);padding:14px;min-height:120px}
+  /* 密室逃脱 */
+  .esc-dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+  .esc-dot{width:26px;height:8px;border-radius:99px;background:#f0d9bf}
+  .esc-dot.on{background:var(--accent)}
+  .esc-story{font-size:14.5px;line-height:1.75;margin:0}
+  .esc-clues{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .esc-clue{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700}
+  .esc-clue.seen{background:var(--chip);color:var(--muted)}
+  .esc-found{margin:12px 0 0;font-size:13.5px;line-height:1.7;background:#fff;border-radius:12px;padding:10px 12px}
+  .esc-found:empty{display:none}
+  .esc-q{margin:14px 0 8px;font-size:15px;font-weight:800}
+  .esc-opts{display:grid;gap:8px}
+  .esc-opt{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:11px 14px;font-size:14.5px;font-weight:700;text-align:left}
+  .esc-opt.right{background:rgba(26,147,111,.14);border-color:#1a936f;color:#127a5c}
+  .esc-opt.wrong{background:rgba(214,69,65,.1);border-color:#d64541;color:#c0392b}
+  .esc-msg{margin:12px 0 0;font-size:14px;line-height:1.7;font-weight:700;text-align:center}
+  .esc-msg:empty{display:none}
+  /* 表情合成 */
+  .mix-pick{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .mix-emo{border:1.5px solid var(--line);background:#fff;border-radius:14px;font-size:25px;padding:7px 0;line-height:1.25}
+  .mix-emo.sel{border-color:var(--accent);background:var(--chip);box-shadow:0 0 0 2px rgba(240,125,46,.35)}
+  .mix-result{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+  .mix-slot{width:56px;height:56px;border-radius:16px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:32px}
+  .mix-plus{font-size:20px;font-weight:900;color:var(--muted)}
+  .mix-big{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d6,#ffd9ae);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(190,110,40,.25)}
+  .mix-big .mb-a{font-size:62px;line-height:1}
+  .mix-big .mb-b{position:absolute;right:2px;bottom:0;font-size:44px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  .mix-big.pop{animation:pop .45s ease}
+  .mix-name{margin:12px 0 0;text-align:center;font-size:16px;font-weight:900}
+  .mix-name small{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  /* 点点音游 */
+  .tap-stage{position:relative;border-radius:16px;overflow:hidden;height:250px;cursor:pointer;touch-action:manipulation;
+    background:linear-gradient(160deg,#2b1b4d,#5b2a86 55%,#b83a6e);-webkit-tap-highlight-color:transparent}
+  .tap-bunny{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);font-size:74px;line-height:1;pointer-events:none;
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));transition:transform .12s ease}
+  .tap-stage.hit .tap-bunny{transform:translate(-50%,-68%) scale(1.14) rotate(-4deg)}
+  .tap-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:rgba(255,255,255,.92);font-size:14px;font-weight:800;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .tap-combo{position:absolute;top:12px;right:14px;color:#ffe873;font-size:17px;font-weight:900;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .tap-ripple{position:absolute;border:3px solid #fff;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:tap-rip .65s ease-out forwards}
+  .tap-shape{position:absolute;pointer-events:none;transform:translate(-50%,-50%);animation:tap-fly .8s ease-out forwards}
+  @keyframes tap-rip{0%{width:14px;height:14px;opacity:.95}100%{width:150px;height:150px;opacity:0}}
+  @keyframes tap-fly{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-110px;transform:translate(-50%,-50%) rotate(50deg) scale(1.5)}}
+  /* 小游戏合集 */
+  .arc-tabs{display:flex;gap:8px;margin-bottom:12px}
+  .arc-tab{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:10px 4px;font-size:14.5px;font-weight:800}
+  .arc-tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .arc-pane[hidden]{display:none}
+  .arc-canvas{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:14px;background:#2e2018;touch-action:none}
+  .arc-score{margin:10px 0 0;text-align:center;font-size:14.5px;font-weight:800}
+  .arc-pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin-top:12px}
+  .arc-pad button{border:1.5px solid var(--line);background:var(--chip);color:var(--accent);border-radius:14px;font-size:20px;padding:10px 0;font-weight:900}
+  .arc-pad .pad-empty{visibility:hidden}
+  .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}
+  .mem-card{aspect-ratio:1;border:0;border-radius:14px;font-size:30px;line-height:1;background:repeating-linear-gradient(45deg,#ffb26b 0 12px,#ffa04d 12px 24px);color:#fff}
+  .mem-card.open{background:var(--chip)}
+  .mem-card.done{background:rgba(26,147,111,.16)}
+  /* 随机无用 */
+  .useless-stage{position:relative;border-radius:16px;background:linear-gradient(150deg,#e8f6ff,#fff1e2);min-height:190px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;text-align:center;overflow:hidden}
+  .useless-big{font-size:56px;line-height:1.15}
+  .useless-big.spin{animation:gm-spin 1.6s ease}
+  .useless-big.bounce{animation:gm-bounce .7s ease infinite}
+  @keyframes gm-spin{0%{transform:rotate(0)}100%{transform:rotate(720deg)}}
+  @keyframes gm-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .useless-text{font-size:16px;font-weight:800;line-height:1.65;max-width:420px}
+  .useless-sub{font-size:13px;color:var(--muted);line-height:1.6}
+  .useless-bar{width:min(300px,80%);height:16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);overflow:hidden}
+  .useless-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f07d2e,#ffcf5c);border-radius:99px;transition:width .25s ease}
+  .useless-count{font-size:13px;color:var(--muted);font-weight:700}
+  /* 游戏入口按钮（主页只放这一个） */
+  .game-entry{
+    display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;border:0;border-radius:20px;
+    padding:15px 18px;text-align:left;color:#fff;
+    background:linear-gradient(120deg,#7b2ff7,#b83a6e 55%,#f07d2e);
+    box-shadow:0 8px 22px rgba(150,60,160,.35);
+  }
+  .game-entry:active{transform:scale(.985)}
+  .game-entry .ge-icon{font-size:34px;line-height:1}
+  .game-entry .ge-text{flex:1;min-width:0}
+  .game-entry .ge-name{display:block;font-size:19px;font-weight:900;letter-spacing:.5px}
+  .game-entry .ge-sub{display:block;margin-top:2px;font-size:13px;font-weight:700;opacity:.92;line-height:1.5}
+  .game-entry .ge-go{flex:none;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:900}
+  /* 全屏游戏厅 */
+  .gm-overlay{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+  .gm-overlay[hidden]{display:none}
+  .gm-topbar{
+    flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px;
+    padding-top:max(12px,env(safe-area-inset-top,0px));
+    background:linear-gradient(120deg,#7b2ff7,#b83a6e 55%,#f07d2e);color:#fff;
+    box-shadow:0 4px 16px rgba(150,60,160,.3);
+  }
+  .gm-topbar h2{margin:0;font-size:19px;flex:1;min-width:0}
+  .gm-topbar .gm-top-sub{font-size:12.5px;font-weight:700;opacity:.92}
+  .gm-close{
+    flex:none;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.2);color:#fff;
+    border-radius:999px;padding:9px 18px;font-size:15px;font-weight:900;
+  }
+  .gm-close:active{transform:scale(.96)}
+  .gm-scroll{
+    flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:16px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .gm-scroll-inner{max-width:560px;margin:0 auto}
+  @media (min-width:920px){.gm-scroll-inner{max-width:1020px}.gm-grid{grid-template-columns:1fr 1fr;align-items:start}.gm-card.wide{grid-column:1/-1}}
+  @media (prefers-reduced-motion: reduce){
+    .tap-ripple,.tap-shape,.mix-big.pop,.useless-big.spin,.useless-big.bounce{animation:none}
+  }
+
   @media (min-width:920px){
     .wrap{max-width:1020px;padding:22px 22px 36px}
     #worldMap{height:470px}
@@ -986,6 +1108,15 @@ window.addEventListener("beforeinstallprompt", function(e){
       <span class="time" id="clockTime">--:--:<span class="sec">--</span></span>
     </div>
   </section>
+
+  <button type="button" class="game-entry" id="gameEntry" aria-haspopup="dialog" aria-label="打开游戏厅，里面有五个小游戏">
+    <span class="ge-icon" aria-hidden="true">🎮</span>
+    <span class="ge-text">
+      <span class="ge-name">游戏入口</span>
+      <span class="ge-sub">密室逃脱 · 表情合成 · 点点音游 · 小游戏合集 · 随机无用按钮</span>
+    </span>
+    <span class="ge-go" aria-hidden="true">进去玩 ›</span>
+  </button>
 
   <p class="js-hint" id="jsHint">如果时间不动、转盘点不动，说明现在是文件预览模式，功能被关掉了。请用 Safari 打开这个文件（在「文件」里长按文件 → 分享 → 选 Safari），转盘和天气就都正常了。</p>
 
@@ -1236,6 +1367,119 @@ window.addEventListener("beforeinstallprompt", function(e){
     </div>
   </section>
 
+  <section class="gm-overlay" aria-label="神级小游戏厅" id="gamesSection" role="dialog" aria-modal="true" aria-labelledby="gamesTitle" hidden>
+    <div class="gm-topbar">
+      <div style="flex:1;min-width:0">
+        <h2 id="gamesTitle">🎮 神级小游戏厅</h2>
+        <div class="gm-top-sub">抖音五站 · 全部搬进站内，不用 VPN</div>
+      </div>
+      <button type="button" class="gm-close" id="gamesClose">✕ 关闭</button>
+    </div>
+    <div class="gm-scroll" id="gamesScroll">
+    <div class="gm-scroll-inner">
+    <div class="gm-grid">
+
+      <article class="gm-card" aria-label="文字密室逃脱">
+        <div class="gm-head"><h3>🚪 文字密室逃脱</h3><span class="gm-badge" id="escBadge">第 1 / 3 关</span></div>
+        <p class="gm-intro">被锁在房间里啦！点下面的地方找线索，再推理出开门的方法。找全线索，答案就藏在里面。</p>
+        <div class="gm-stage">
+          <div class="esc-dots" id="escDots" aria-hidden="true"></div>
+          <p class="esc-story" id="escStory"></p>
+          <div class="esc-clues" id="escClues"></div>
+          <p class="esc-found" id="escFound" aria-live="polite"></p>
+          <p class="esc-q" id="escQ"></p>
+          <div class="esc-opts" id="escOpts"></div>
+          <p class="esc-msg" id="escMsg" aria-live="polite"></p>
+        </div>
+        <div class="gm-actions">
+          <button type="button" class="gm-btn ghost" id="escRestart">↺ 从第一关重来</button>
+        </div>
+      </article>
+
+      <article class="gm-card" aria-label="表情合成">
+        <div class="gm-head"><h3>😜 表情合成 Emojimix</h3><span class="gm-badge">选两个合成</span></div>
+        <p class="gm-intro">点两个表情，就能合成一个全新的怪表情，还会给它起名字。合成好了可以复制发给朋友。</p>
+        <div class="mix-pick" id="mixPick"></div>
+        <div class="mix-result">
+          <div class="mix-slot" id="mixSlotA">？</div>
+          <div class="mix-plus">＋</div>
+          <div class="mix-slot" id="mixSlotB">？</div>
+          <div class="mix-plus">＝</div>
+          <div class="mix-big" id="mixBig"><span class="mb-a" id="mixBigA">🐰</span><span class="mb-b" id="mixBigB"></span></div>
+        </div>
+        <p class="mix-name" id="mixName">先点上面两个表情试试<small>比如 🐰 ＋ 🍓，会变成什么呢？</small></p>
+        <div class="gm-actions">
+          <button type="button" class="gm-btn" id="mixRandom">🎲 随机合成</button>
+          <button type="button" class="gm-btn ghost" id="mixCopy">📋 复制这个表情</button>
+        </div>
+        <p class="gm-note" id="mixNote" aria-live="polite"></p>
+      </article>
+
+      <article class="gm-card" aria-label="点点音游">
+        <div class="gm-head"><h3>🎵 点点音游</h3><span class="gm-badge">Mikutap 同款玩法</span></div>
+        <p class="gm-intro">点舞台任意地方（电脑按键盘也行），乌萨奇就会跟着节奏蹦，音符和星星一起飞出来。连点有连击哦！</p>
+        <div class="tap-stage" id="tapStage" role="button" tabindex="0" aria-label="点点音游舞台，点一下触发音符">
+          <div class="tap-combo" id="tapCombo"></div>
+          <div class="tap-bunny" aria-hidden="true">🐰</div>
+          <div class="tap-hint" id="tapHint">👆 点我！点哪里都可以</div>
+        </div>
+        <p class="gm-note">声音是页面里现合成的，不用联网。记得打开手机音量 🎧</p>
+      </article>
+
+      <article class="gm-card" aria-label="小游戏合集">
+        <div class="gm-head"><h3>🕹️ 小游戏合集</h3><span class="gm-badge">三个都能玩</span></div>
+        <p class="gm-intro">免费小游戏合集搬进站内啦：贪吃蛇、打砖块、记忆翻牌，点上面切换。</p>
+        <div class="arc-tabs" role="tablist" aria-label="选择小游戏">
+          <button type="button" class="arc-tab on" data-arc="snake" role="tab" aria-selected="true">🐍 贪吃蛇</button>
+          <button type="button" class="arc-tab" data-arc="brick" role="tab" aria-selected="false">🧱 打砖块</button>
+          <button type="button" class="arc-tab" data-arc="memory" role="tab" aria-selected="false">🃏 记忆翻牌</button>
+        </div>
+
+        <div class="arc-pane" id="arcSnake">
+          <canvas class="arc-canvas" id="snakeCanvas" width="320" height="320" aria-label="贪吃蛇游戏画面"></canvas>
+          <p class="arc-score" id="snakeScore">点「开始」玩，吃到 🍓 变长得分</p>
+          <div class="arc-pad" aria-label="贪吃蛇方向键">
+            <span class="pad-empty"></span><button type="button" data-dir="up" aria-label="向上">▲</button><span class="pad-empty"></span>
+            <button type="button" data-dir="left" aria-label="向左">◀</button><button type="button" data-dir="down" aria-label="向下">▼</button><button type="button" data-dir="right" aria-label="向右">▶</button>
+          </div>
+          <div class="gm-actions"><button type="button" class="gm-btn" id="snakeStart">▶ 开始贪吃蛇</button></div>
+          <p class="gm-note">也可以在画面上滑动，或者用键盘方向键。</p>
+        </div>
+
+        <div class="arc-pane" id="arcBrick" hidden>
+          <canvas class="arc-canvas" id="brickCanvas" width="320" height="320" aria-label="打砖块游戏画面"></canvas>
+          <p class="arc-score" id="brickScore">点「开始」玩，手指拖动挡板接球</p>
+          <div class="gm-actions"><button type="button" class="gm-btn" id="brickStart">▶ 开始打砖块</button></div>
+          <p class="gm-note">在画面上左右拖动移动挡板，电脑用鼠标或 ← → 键。</p>
+        </div>
+
+        <div class="arc-pane" id="arcMemory" hidden>
+          <div class="mem-grid" id="memGrid" aria-label="记忆翻牌"></div>
+          <p class="arc-score" id="memScore">翻开两张一样的早餐，就配对成功</p>
+          <div class="gm-actions"><button type="button" class="gm-btn" id="memStart">🔀 洗牌重来</button></div>
+        </div>
+      </article>
+
+      <article class="gm-card wide" aria-label="随机无用按钮">
+        <div class="gm-head"><h3>🌀 随机无用按钮</h3><span class="gm-badge">The Useless Web 同款</span></div>
+        <p class="gm-intro">这个按钮一点用都没有——点下去会随机跳出一个搞怪小互动、冷知识或者无用动画。没用，但停不下来。</p>
+        <div class="useless-stage" id="uselessStage" aria-live="polite">
+          <div class="useless-big" id="uselessBig">🌀</div>
+          <div class="useless-text" id="uselessText">准备好了吗？</div>
+          <div class="useless-sub" id="uselessSub">点下面那个大按钮，看看会发生什么（大概率什么都不会发生）</div>
+          <div class="useless-bar" id="uselessBar" hidden><i id="uselessBarFill"></i></div>
+        </div>
+        <div class="gm-actions">
+          <button type="button" class="gm-btn" id="uselessBtn">🎲 带我去一个无用的地方！</button>
+        </div>
+        <p class="gm-note useless-count" id="uselessCount">已经无用了 0 次</p>
+      </article>
+
+    </div>
+    </div>
+    </div>
+  </section>
+
   <div class="duo">
     <section aria-label="早餐打卡" id="checkinSection">
       <div class="sec-head">
@@ -1471,6 +1715,7 @@ window.addEventListener("beforeinstallprompt", function(e){
         <li><span class="ub-log-date">2027-01-01</span><b>乌萨奇小助手</b> <span class="ub-log-sub">—— 就是我啦！可以拖着我到处跑，点我能看开发灵感、更新日志和全部功能，还能直接和我聊天，不用 VPN、大陆也能正常用。呀哈！</span></li>
         <li><span class="ub-log-date">2027-01-01</span><b>小火人变身</b> <span class="ub-log-sub">—— 悬浮小助手从乌萨奇换成了橙黄色小火苗：火焰会摇曳、会眨眼，拖动时还会倾斜，点它冒火花和爱心。开发灵感、更新日志、全部功能和聊天都在，陪你继续决定吃什么！</span></li>
         <li><span class="ub-log-date">2027-01-01</span><b>乌萨奇版小火人</b> <span class="ub-log-sub">—— 小助手换回乌萨奇的样子啦：黄色长耳朵摇摇摆摆、圆脸腮红、小手小脚，保留小火人摇曳弹跳眨眼的动效，拖动还会倾斜，点它冒爱心。聊天也变成乌萨奇口吻：呀哈——！</span></li>
+        <li><span class="ub-log-date">2027-01-01</span><b>神级小游戏厅</b> <span class="ub-log-sub">—— 抖音那五个神级网站全部搬进站内啦！主页点「🎮 游戏入口」进全屏游戏厅：文字密室逃脱、表情合成、点点音游、贪吃蛇/打砖块/记忆翻牌小游戏合集，还有随机无用按钮。纯本地，不用 VPN。</span></li>
       </ol>
 
       <p class="ub-sec-lab">🧭 全部功能，点一下就带你过去</p>
@@ -1480,6 +1725,7 @@ window.addEventListener("beforeinstallprompt", function(e){
         <button type="button" class="ub-feature" data-target="cards"><span class="ub-f-icon" aria-hidden="true">🌤️</span><span><span class="ub-f-name">当地天气</span><span class="ub-f-sub">定位看你那边的天气</span></span></button>
         <button type="button" class="ub-feature" data-target="nearbySection"><span class="ub-f-icon" aria-hidden="true">🚻</span><span><span class="ub-f-name">附近便民</span><span class="ub-f-sub">厕所、地铁站、充电宝</span></span></button>
         <button type="button" class="ub-feature" data-target="parkSection"><span class="ub-f-icon" aria-hidden="true">🐰</span><span><span class="ub-f-name">乌萨奇乐园</span><span class="ub-f-sub">运势签、盲盒、拍拍、挑战</span></span></button>
+        <button type="button" class="ub-feature" data-target="gamesSection"><span class="ub-f-icon" aria-hidden="true">🎮</span><span><span class="ub-f-name">神级小游戏厅</span><span class="ub-f-sub">密室逃脱、音游、贪吃蛇等五款</span></span></button>
         <button type="button" class="ub-feature" data-target="huangliSection"><span class="ub-f-icon" aria-hidden="true">📜</span><span><span class="ub-f-name">今日黄历</span><span class="ub-f-sub">宜忌、冲煞、吉时和建议</span></span></button>
         <button type="button" class="ub-feature" data-target="pixelSection"><span class="ub-f-icon" aria-hidden="true">🎨</span><span><span class="ub-f-name">像素图库</span><span class="ub-f-sub">140万张免费像素小图</span></span></button>
         <button type="button" class="ub-feature" data-target="worldSection"><span class="ub-f-icon" aria-hidden="true">🌍</span><span><span class="ub-f-name">世界地图</span><span class="ub-f-sub">拖动缩放，看各地时间</span></span></button>
@@ -1684,7 +1930,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     var kw = encodeURIComponent(takeoutKeyword);
     var url = "https://h5.ele.me/search/?keyword=" + kw;
     if (geohash) url += "#geohash=" + geohash + "&keyword=" + kw;
-    window.location.href = url;
+    window.location.assign(url); /* 跳淘宝闪购外卖页 */
   }
   takeoutBtn.addEventListener("click", function(){
     if (!takeoutKeyword) return;
@@ -1781,14 +2027,14 @@ window.addEventListener("beforeinstallprompt", function(e){
   }
   /* 跳高德搜索：有缓存定位直接带中心点，没有就先定位、失败也照跳（高德自己定位） */
   function goAmapSearch(keyword, btn){
-    if (nearbyPos){ window.location.href = amapSearchUrl(keyword, nearbyPos); return; }
+    if (nearbyPos){ window.location.assign(amapSearchUrl(keyword, nearbyPos)); /* 跳高德搜索 */ return; }
     if (btn){ btn.disabled = true; btn.textContent = "📍 定位中…"; }
     var jumped = false;
     function go(pos){
       if (jumped) return;
       jumped = true;
       if (pos) nearbyPos = pos;
-      window.location.href = amapSearchUrl(keyword, pos);
+      window.location.assign(amapSearchUrl(keyword, pos)); /* 跳高德搜索 */
     }
     if (!navigator.geolocation){ go(null); return; }
     var timer = setTimeout(function(){ go(null); }, 4000);
@@ -5102,6 +5348,8 @@ window.addEventListener("beforeinstallprompt", function(e){
         return "想逛世界啦 🌍 点功能清单里的「世界地图」，能拖动缩放、搜城市，还能看地球另一边现在几点！";
       if (/像素|图片|头像|贴纸|表情包/.test(t))
         return "像素小图超可爱的 🎨 点功能清单里的「像素图库」，140 万张免费搜，搜「兔子」说不定能找到我哦！";
+      if (/游戏|密室|逃脱|音游|贪吃蛇|打砖块|翻牌|合成|无聊|好玩/.test(t))
+        return "玩游戏呀 🎮 主页最上面有个紫色的「游戏入口」按钮，点进去就是全屏游戏厅：文字密室逃脱、表情合成、点点音游、贪吃蛇/打砖块/记忆翻牌，还有随机无用按钮！也可以点上面功能清单里的「神级小游戏厅」直接进去。";
       if (/盲盒|抽卡|乐园|挑战|拍拍/.test(t))
         return "来乌萨奇乐园玩呀 🐰 有运势签、盲盒抽卡、拍拍乌萨奇冒爱心，还有每日小挑战。点功能清单里的「乌萨奇乐园」就到啦！";
       if (/打卡|图鉴|日历|农历/.test(t))
@@ -5112,7 +5360,7 @@ window.addEventListener("beforeinstallprompt", function(e){
         return "嘿嘿，这个网站的故事是这样的 💛\n她每天总不知道吃什么，于是我就亲手给她开发了这个网站。部署过程中灵感不断，又陆续加上了很多有趣的功能。\n上面有完整的更新日志，从三餐转盘到我这个小助手，一步步都记着呢！";
       if (/功能|能干嘛|会什么|有什么|介绍|帮助|怎么用/.test(t))
         return "我会的超多，呀哈！🎡 三餐转盘定吃什么、🛵 高德和淘宝闪购找店点外卖、🌤️ 当地天气、🚻 附近便民、" +
-          "🐰 乌萨奇乐园、📜 今日黄历、🎨 像素图库、🌍 世界地图、✅ 打卡日历、👀 访问记录、📱 PWA 安装。\n" +
+          "🐰 乌萨奇乐园、🎮 神级小游戏厅、📜 今日黄历、🎨 像素图库、🌍 世界地图、✅ 打卡日历、👀 访问记录、📱 PWA 安装。\n" +
           "上面的功能清单点一下，我就带你过去！";
       if (/夸夸|夸我|可爱|喜欢你|爱你|棒|厉害|聪明/.test(t))
         return pick([
@@ -5210,6 +5458,628 @@ window.addEventListener("beforeinstallprompt", function(e){
       });
     });
   })();
+})();
+</script>
+<script>
+/* ================= 神级小游戏厅（抖音五站站内版，纯本地） ================= */
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var overlay = $("gamesSection");
+  if (!overlay) return;
+
+  /* ---------- 游戏厅开关 ---------- */
+  function openGames(){
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    var sc = $("gamesScroll"); if (sc) sc.scrollTop = 0;
+    var c = $("gamesClose"); if (c) c.focus({preventScroll:true});
+  }
+  function closeGames(){
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    stopSnake(); stopBrick();
+    var e = $("gameEntry"); if (e) e.focus({preventScroll:true});
+  }
+  var entry = $("gameEntry");
+  if (entry) entry.addEventListener("click", openGames);
+  var closeBtn = $("gamesClose");
+  if (closeBtn) closeBtn.addEventListener("click", closeGames);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !overlay.hidden) closeGames();
+  });
+  /* 乌萨奇面板功能清单里的「神级小游戏」也打开游戏厅 */
+  var feat = document.querySelector('.ub-feature[data-target="gamesSection"]');
+  if (feat) feat.addEventListener("click", function(e){
+    e.stopPropagation();
+    var wrap = $("usagiPanelWrap"); if (wrap) wrap.hidden = true;
+    document.body.style.overflow = "";
+    openGames();
+  }, true);
+
+  /* ================= ① 文字密室逃脱 ================= */
+  var ESC = [
+    {
+      title:"第一关 · 深夜图书馆",
+      story:"你醒来时被锁在深夜的图书馆里，门上挂着一个四位数字密码锁。乌萨奇在门外喊：「线索都在房间里，仔细找找呀！」",
+      clues:[
+        ["🔍 看挂钟","墙上的挂钟停住了，时针指着 3，分针指着 15 分的位置——时间停在 3:15。"],
+        ["🔍 翻借书卡","桌上的借书卡背面写着一行小字：「开门的密码，就是时间本身。」"],
+        ["🔍 查书架","书架上有一本书被抽出来一半，书名是《几点钟回家》。"],
+        ["🔍 看窗外","窗外月亮很圆，远处有只猫在打哈欠，和密码没什么关系。"]
+      ],
+      q:"密码锁的四位数字是？",
+      opts:["0315","1515","3300","1200"],
+      answer:0,
+      hint:"想想挂钟停在几点，再想想借书卡上那句话……",
+      win:"咔哒！密码正确，图书馆的门开了！🎉"
+    },
+    {
+      title:"第二关 · 画家的画室",
+      story:"刚出图书馆，你又被关进了画家的画室。门边有红、黄、蓝三个按钮，要按对顺序按下去，门才会开。",
+      clues:[
+        ["🔍 看画架","画架上的画只画了一半：先涂的是黄色底色，然后是红色太阳，最后是蓝色大海。"],
+        ["🔍 看调色盘","调色盘上三种颜料的用量：黄色用得最多，红色其次，蓝色最少。"],
+        ["🔍 读画家日记","日记写着：「我画画的顺序永远不变：先打底，再画主角，最后收尾。按钮也一样。」"],
+        ["🔍 闻颜料味","颜料味有点冲，你打了个喷嚏，乌萨奇在门外笑出声。"]
+      ],
+      q:"三个按钮应该按什么顺序按？",
+      opts:["红 → 黄 → 蓝","黄 → 红 → 蓝","蓝 → 红 → 黄","黄 → 蓝 → 红"],
+      answer:1,
+      hint:"看看画架上那幅画：哪种颜色先涂、哪种最后涂？",
+      win:"滴滴滴——顺序正确！画室的门缓缓打开 🎨"
+    },
+    {
+      title:"第三关 · 天台四扇门",
+      story:"最后一关是天台，面前有东、南、西、北四扇门，只有一扇通向自由，其余三扇后面都是……乌萨奇的胡萝卜仓库（进去就出不来啦）。",
+      clues:[
+        ["🔍 看脚印","地上有一串小小的兔子脚印，一路朝着东边走去，消失在东门前。"],
+        ["🔍 看风向标","风向标的箭头被风吹得指向西边，说明风正从东边吹来。"],
+        ["🔍 读天台纸条","纸条上写着：「跟着乌萨奇的脚印走，它知道哪扇门是真的。」"],
+        ["🔍 数星星","星星很多，数到第 42 颗时你放弃了。"]
+      ],
+      q:"应该推开哪一扇门？",
+      opts:["北门","西门","南门","东门"],
+      answer:3,
+      hint:"脚印往哪边走，纸条让你跟着谁走？",
+      win:"推开东门——自由啦！乌萨奇举着胡萝卜迎接你 🥕🎉"
+    }
+  ];
+  var escLevel = 0, escSeen = {}, escDone = false;
+  function renderEsc(){
+    var lv = ESC[escLevel];
+    $("escBadge").textContent = escDone ? "全部通关 🏆" : ("第 " + (escLevel+1) + " / " + ESC.length + " 关");
+    var dots = "";
+    for (var i=0;i<ESC.length;i++) dots += '<span class="esc-dot' + (i<=escLevel||escDone ? " on":"") + '"></span>';
+    $("escDots").innerHTML = dots;
+    $("escFound").textContent = "";
+    $("escMsg").textContent = "";
+    if (escDone){
+      $("escStory").textContent = "🏆 三关全部逃脱成功！你就是密室逃脱小天才，乌萨奇给你颁发一根金胡萝卜 🥕✨ 想再玩一次，点下面「从第一关重来」。";
+      $("escClues").innerHTML = ""; $("escQ").textContent = ""; $("escOpts").innerHTML = "";
+      return;
+    }
+    $("escStory").innerHTML = "<b>" + lv.title + "</b><br>" + lv.story;
+    escSeen = {};
+    var clueBox = $("escClues"); clueBox.innerHTML = "";
+    lv.clues.forEach(function(c, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "esc-clue"; b.textContent = c[0];
+      b.addEventListener("click", function(){
+        b.classList.add("seen");
+        escSeen[idx] = true;
+        var found = [];
+        lv.clues.forEach(function(cc, ii){ if (escSeen[ii]) found.push("• " + cc[1]); });
+        $("escFound").innerHTML = found.join("<br>");
+      });
+      clueBox.appendChild(b);
+    });
+    $("escQ").textContent = lv.q;
+    var optBox = $("escOpts"); optBox.innerHTML = "";
+    lv.opts.forEach(function(o, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "esc-opt"; b.textContent = o;
+      b.addEventListener("click", function(){
+        if (idx === lv.answer){
+          b.classList.add("right");
+          $("escMsg").textContent = lv.win;
+          Array.prototype.forEach.call(optBox.children, function(x){ x.disabled = true; });
+          setTimeout(function(){
+            if (escLevel < ESC.length - 1){ escLevel++; } else { escDone = true; }
+            renderEsc();
+          }, 1300);
+        } else {
+          b.classList.add("wrong"); b.disabled = true;
+          $("escMsg").textContent = "❌ 不对哦。" + lv.hint;
+        }
+      });
+      optBox.appendChild(b);
+    });
+  }
+  $("escRestart").addEventListener("click", function(){ escLevel = 0; escDone = false; renderEsc(); });
+  renderEsc();
+
+  /* ================= ② 表情合成 Emojimix ================= */
+  var MIX = [
+    ["🐰","乌萨奇"],["🐱","小猫"],["🐶","小狗"],["🐼","熊猫"],["🦊","狐狸"],["🐸","青蛙"],
+    ["🍓","草莓"],["🍰","蛋糕"],["🍩","甜甜圈"],["🍦","冰淇淋"],["🌸","樱花"],["⭐","星星"],
+    ["🌈","彩虹"],["🔥","火焰"],["❄️","雪花"],["🎈","气球"],["🚀","火箭"],["🎸","吉他"],
+    ["⚽","足球"],["👑","皇冠"],["😎","墨镜"],["🤖","机器人"],["👻","幽灵"],["🦄","独角兽"]
+  ];
+  var mixSel = [];
+  var mixPick = $("mixPick");
+  MIX.forEach(function(m, idx){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mix-emo"; b.textContent = m[0];
+    b.setAttribute("aria-label", "选择" + m[1]);
+    b.addEventListener("click", function(){ pickMix(idx); });
+    mixPick.appendChild(b);
+  });
+  function pickMix(idx){
+    if (mixSel.indexOf(idx) >= 0) return;
+    mixSel.push(idx);
+    if (mixSel.length > 2) mixSel.shift();
+    renderMix();
+  }
+  function mixNameFor(a, b){
+    var templates = [
+      MIX[a][1] + MIX[b][1] + "兽",
+      MIX[b][1] + "味" + MIX[a][1],
+      "会发光的" + MIX[a][1] + MIX[b][1],
+      MIX[a][1] + "×" + MIX[b][1] + "限定款",
+      "超级" + MIX[b][1] + MIX[a][1]
+    ];
+    return templates[(a*7 + b*13) % templates.length];
+  }
+  function renderMix(){
+    Array.prototype.forEach.call(mixPick.children, function(el, i){
+      el.classList.toggle("sel", mixSel.indexOf(i) >= 0);
+    });
+    $("mixSlotA").textContent = mixSel.length > 0 ? MIX[mixSel[0]][0] : "？";
+    $("mixSlotB").textContent = mixSel.length > 1 ? MIX[mixSel[1]][0] : "？";
+    if (mixSel.length === 2){
+      var a = mixSel[0], b = mixSel[1];
+      $("mixBigA").textContent = MIX[a][0];
+      $("mixBigB").textContent = MIX[b][0];
+      var big = $("mixBig");
+      big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
+      var rare = ["普通款","稀有款 ✨","超稀有款 🌟","传说款 👑"][(a+b) % 4];
+      $("mixName").innerHTML = "「" + mixNameFor(a,b) + "」<small>" +
+        MIX[a][0] + " ＋ " + MIX[b][0] + " 合成成功 · " + rare + "</small>";
+      $("mixNote").textContent = "";
+    } else if (mixSel.length === 1){
+      $("mixBigA").textContent = MIX[mixSel[0]][0];
+      $("mixBigB").textContent = "";
+      $("mixName").innerHTML = "选好一个啦，再点一个！<small>两个表情才能合成新表情</small>";
+    }
+  }
+  $("mixRandom").addEventListener("click", function(){
+    var a = Math.floor(Math.random()*MIX.length), b;
+    do { b = Math.floor(Math.random()*MIX.length); } while (b === a);
+    mixSel = [a, b]; renderMix();
+  });
+  $("mixCopy").addEventListener("click", function(){
+    if (mixSel.length !== 2){ $("mixNote").textContent = "先合成一个表情，再复制哦～"; return; }
+    var a = mixSel[0], b = mixSel[1];
+    var text = MIX[a][0] + "＋" + MIX[b][0] + "＝" + MIX[a][0] + MIX[b][0] + "「" + mixNameFor(a,b) + "」";
+    function done(){ $("mixNote").textContent = "✅ 复制好啦：" + text + " 快发给朋友看看！"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ================= ③ 点点音游 ================= */
+  var tapStage = $("tapStage"), tapComboEl = $("tapCombo"), tapHint = $("tapHint");
+  var audioCtx = null, combo = 0, lastTap = 0, tapTotal = 0;
+  var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+  var SHAPES = ["⭐","💛","🎵","✨","🌸","💖","🎶","🫧"];
+  function playNote(freq){
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = "triangle"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.32, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.6);
+      var osc2 = audioCtx.createOscillator(), gain2 = audioCtx.createGain();
+      osc2.type = "sine"; osc2.frequency.value = freq * 2;
+      gain2.gain.setValueAtTime(0.0001, t);
+      gain2.gain.exponentialRampToValueAtTime(0.10, t + 0.02);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+      osc2.connect(gain2); gain2.connect(audioCtx.destination);
+      osc2.start(t); osc2.stop(t + 0.45);
+    }catch(e){}
+  }
+  function tapHit(x, y){
+    var rect = tapStage.getBoundingClientRect();
+    var rx = Math.max(0, Math.min(1, x / rect.width));
+    var idx = Math.min(NOTES.length - 1, Math.floor(rx * NOTES.length));
+    playNote(NOTES[idx]);
+    var now = Date.now();
+    combo = (now - lastTap < 1200) ? combo + 1 : 1;
+    lastTap = now; tapTotal++;
+    tapComboEl.textContent = combo >= 3 ? ("🔥 " + combo + " 连击") : "";
+    tapHint.textContent = combo >= 20 ? "🎉 20 连击！乌萨奇跳得停不下来啦！" :
+      combo >= 10 ? "🌟 10 连击！手速惊人！" :
+      tapTotal >= 5 ? "🎵 继续点，左边低音、右边高音" : "👆 点我！点哪里都可以";
+    tapStage.classList.add("hit");
+    setTimeout(function(){ tapStage.classList.remove("hit"); }, 130);
+    var rip = document.createElement("span");
+    rip.className = "tap-ripple";
+    rip.style.left = x + "px"; rip.style.top = y + "px";
+    rip.style.borderColor = ["#ffe873","#ff9ecb","#8be0ff","#b6ff9e"][idx % 4];
+    tapStage.appendChild(rip);
+    setTimeout(function(){ rip.remove(); }, 700);
+    for (var i=0;i<3;i++){
+      var s = document.createElement("span");
+      s.className = "tap-shape";
+      s.textContent = SHAPES[Math.floor(Math.random()*SHAPES.length)];
+      s.style.left = (x + (Math.random()*70 - 35)) + "px";
+      s.style.top = (y + (Math.random()*30 - 15)) + "px";
+      s.style.fontSize = (18 + Math.random()*16) + "px";
+      tapStage.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 850); })(s);
+    }
+  }
+  tapStage.addEventListener("pointerdown", function(e){
+    var rect = tapStage.getBoundingClientRect();
+    tapHit(e.clientX - rect.left, e.clientY - rect.top);
+  });
+  document.addEventListener("keydown", function(e){
+    if (overlay.hidden) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (/^[a-zA-Z ]$/.test(e.key)){
+      var rect = tapStage.getBoundingClientRect();
+      tapHit(rect.width * (0.15 + Math.random()*0.7), rect.height * (0.3 + Math.random()*0.4));
+    }
+  });
+
+  /* ================= ④ 小游戏合集 ================= */
+  var tabs = document.querySelectorAll(".arc-tab");
+  Array.prototype.forEach.call(tabs, function(tab){
+    tab.addEventListener("click", function(){
+      Array.prototype.forEach.call(tabs, function(t){
+        t.classList.toggle("on", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      var name = tab.getAttribute("data-arc");
+      $("arcSnake").hidden = name !== "snake";
+      $("arcBrick").hidden = name !== "brick";
+      $("arcMemory").hidden = name !== "memory";
+      if (name !== "snake") stopSnake();
+      if (name !== "brick") stopBrick();
+    });
+  });
+
+  /* ---- 贪吃蛇 ---- */
+  var sCanvas = $("snakeCanvas"), sCtx = sCanvas.getContext("2d");
+  var S_GRID = 16, S_CELL = 20;
+  var snake = [], sDir = {x:1,y:0}, sNext = {x:1,y:0}, sFood = {x:10,y:8}, sScore = 0, sTimer = null;
+  function drawSnake(){
+    sCtx.fillStyle = "#2e2018"; sCtx.fillRect(0,0,320,320);
+    sCtx.strokeStyle = "rgba(255,255,255,.05)";
+    for (var i=1;i<S_GRID;i++){
+      sCtx.beginPath(); sCtx.moveTo(i*S_CELL,0); sCtx.lineTo(i*S_CELL,320); sCtx.stroke();
+      sCtx.beginPath(); sCtx.moveTo(0,i*S_CELL); sCtx.lineTo(320,i*S_CELL); sCtx.stroke();
+    }
+    sCtx.font = "17px sans-serif"; sCtx.textAlign = "center"; sCtx.textBaseline = "middle";
+    sCtx.fillText("🍓", sFood.x*S_CELL+10, sFood.y*S_CELL+11);
+    snake.forEach(function(seg, i){
+      sCtx.fillStyle = i === 0 ? "#ffd23e" : "#8ed081";
+      var p = i === 0 ? 1.5 : 2.5;
+      sCtx.beginPath();
+      if (sCtx.roundRect) sCtx.roundRect(seg.x*S_CELL+p, seg.y*S_CELL+p, S_CELL-p*2, S_CELL-p*2, 6);
+      else sCtx.rect(seg.x*S_CELL+p, seg.y*S_CELL+p, S_CELL-p*2, S_CELL-p*2);
+      sCtx.fill();
+    });
+    if (snake.length){
+      sCtx.font = "13px sans-serif";
+      sCtx.fillText("🐰", snake[0].x*S_CELL+10, snake[0].y*S_CELL+11);
+    }
+  }
+  function placeFood(){
+    do {
+      sFood = {x:Math.floor(Math.random()*S_GRID), y:Math.floor(Math.random()*S_GRID)};
+    } while (snake.some(function(s){ return s.x===sFood.x && s.y===sFood.y; }));
+  }
+  function snakeStep(){
+    sDir = sNext;
+    var head = {x:snake[0].x + sDir.x, y:snake[0].y + sDir.y};
+    if (head.x<0 || head.y<0 || head.x>=S_GRID || head.y>=S_GRID ||
+        snake.some(function(s){ return s.x===head.x && s.y===head.y; })){
+      stopSnake();
+      $("snakeScore").textContent = "💥 撞到啦！得分 " + sScore + "，点「开始」再来一局";
+      $("snakeStart").textContent = "↺ 再来一局";
+      return;
+    }
+    snake.unshift(head);
+    if (head.x===sFood.x && head.y===sFood.y){
+      sScore += 10; placeFood();
+      $("snakeScore").textContent = "🍓 吃到啦！得分 " + sScore + " · 长度 " + snake.length;
+    } else { snake.pop(); }
+    drawSnake();
+  }
+  function startSnake(){
+    snake = [{x:5,y:8},{x:4,y:8},{x:3,y:8}];
+    sDir = {x:1,y:0}; sNext = {x:1,y:0}; sScore = 0;
+    placeFood(); drawSnake();
+    $("snakeScore").textContent = "得分 0 · 吃 🍓 变长，别撞墙别咬自己";
+    $("snakeStart").textContent = "↺ 重新开始";
+    stopSnake();
+    sTimer = setInterval(snakeStep, 150);
+  }
+  function stopSnake(){ if (sTimer){ clearInterval(sTimer); sTimer = null; } }
+  function setDir(x, y){
+    if (sDir.x === -x && sDir.y === -y) return;
+    sNext = {x:x, y:y};
+  }
+  $("snakeStart").addEventListener("click", startSnake);
+  Array.prototype.forEach.call(document.querySelectorAll(".arc-pad button"), function(b){
+    b.addEventListener("click", function(){
+      var d = b.getAttribute("data-dir");
+      if (d==="up") setDir(0,-1); else if (d==="down") setDir(0,1);
+      else if (d==="left") setDir(-1,0); else if (d==="right") setDir(1,0);
+    });
+  });
+  var touchStart = null;
+  sCanvas.addEventListener("touchstart", function(e){
+    touchStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+  }, {passive:true});
+  sCanvas.addEventListener("touchmove", function(e){
+    if (!touchStart) return;
+    e.preventDefault();
+    var dx = e.touches[0].clientX - touchStart.x, dy = e.touches[0].clientY - touchStart.y;
+    if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) setDir(dx>0?1:-1, 0); else setDir(0, dy>0?1:-1);
+    touchStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+  }, {passive:false});
+  snake = [{x:5,y:8},{x:4,y:8},{x:3,y:8}]; drawSnake();
+
+  /* ---- 打砖块 ---- */
+  var bCanvas = $("brickCanvas"), bCtx = bCanvas.getContext("2d");
+  var paddle = {x:130, w:64, h:10, y:296}, ball = null, bricks = [], bScore = 0, bLives = 3, bRaf = null, keys = {};
+  var BRICK_COLORS = ["#ff6a9d","#f07d2e","#ffd23e","#8ed081","#4aa8ff"];
+  function resetBricks(){
+    bricks = [];
+    for (var r=0;r<5;r++) for (var c=0;c<7;c++)
+      bricks.push({x:12 + c*43, y:34 + r*22, w:38, h:16, alive:true, color:BRICK_COLORS[r]});
+  }
+  function resetBall(){
+    ball = {x:160, y:280, vx:2.4*(Math.random()<.5?-1:1), vy:-3.2, r:7};
+  }
+  function drawBrick(){
+    bCtx.fillStyle = "#2e2018"; bCtx.fillRect(0,0,320,320);
+    bricks.forEach(function(br){
+      if (!br.alive) return;
+      bCtx.fillStyle = br.color;
+      bCtx.beginPath();
+      if (bCtx.roundRect) bCtx.roundRect(br.x, br.y, br.w, br.h, 4); else bCtx.rect(br.x, br.y, br.w, br.h);
+      bCtx.fill();
+    });
+    bCtx.fillStyle = "#ffd23e";
+    bCtx.beginPath();
+    if (bCtx.roundRect) bCtx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 5);
+    else bCtx.rect(paddle.x, paddle.y, paddle.w, paddle.h);
+    bCtx.fill();
+    if (ball){
+      bCtx.font = "16px sans-serif"; bCtx.textAlign = "center"; bCtx.textBaseline = "middle";
+      bCtx.fillText("🐰", ball.x, ball.y+1);
+    }
+  }
+  function brickStep(){
+    if (keys.left) paddle.x -= 5;
+    if (keys.right) paddle.x += 5;
+    paddle.x = Math.max(0, Math.min(320 - paddle.w, paddle.x));
+    ball.x += ball.vx; ball.y += ball.vy;
+    if (ball.x < ball.r || ball.x > 320 - ball.r) ball.vx *= -1;
+    if (ball.y < ball.r) ball.vy = Math.abs(ball.vy);
+    if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y < paddle.y + paddle.h &&
+        ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4){
+      var rel = (ball.x - (paddle.x + paddle.w/2)) / (paddle.w/2);
+      ball.vx = rel * 3.6; ball.vy = -Math.abs(ball.vy);
+      ball.y = paddle.y - ball.r;
+    }
+    for (var i=0;i<bricks.length;i++){
+      var br = bricks[i];
+      if (!br.alive) continue;
+      if (ball.x > br.x - ball.r && ball.x < br.x + br.w + ball.r &&
+          ball.y > br.y - ball.r && ball.y < br.y + br.h + ball.r){
+        br.alive = false; ball.vy *= -1; bScore += 10;
+        $("brickScore").textContent = "🧱 打掉一块！得分 " + bScore + " · 还剩 " + bLives + " 条命";
+        break;
+      }
+    }
+    if (bricks.every(function(br){ return !br.alive; })){
+      stopBrick(); drawBrick();
+      $("brickScore").textContent = "🏆 砖块全打完啦！得分 " + bScore + "，乌萨奇封你为打砖块之王";
+      $("brickStart").textContent = "↺ 再来一局";
+      return;
+    }
+    if (ball.y > 330){
+      bLives--;
+      if (bLives <= 0){
+        stopBrick(); ball = null; drawBrick();
+        $("brickScore").textContent = "💥 球掉下去啦，得分 " + bScore + "，点「开始」再试一次";
+        $("brickStart").textContent = "↺ 再来一局";
+        return;
+      }
+      $("brickScore").textContent = "😮 没接住！还剩 " + bLives + " 条命 · 得分 " + bScore;
+      resetBall();
+    }
+    drawBrick();
+    bRaf = requestAnimationFrame(brickStep);
+  }
+  function startBrick(){
+    resetBricks(); resetBall(); bScore = 0; bLives = 3; paddle.x = 130;
+    $("brickScore").textContent = "得分 0 · 3 条命，拖动挡板接住乌萨奇球";
+    $("brickStart").textContent = "↺ 重新开始";
+    stopBrick(); drawBrick();
+    bRaf = requestAnimationFrame(brickStep);
+  }
+  function stopBrick(){ if (bRaf){ cancelAnimationFrame(bRaf); bRaf = null; } }
+  $("brickStart").addEventListener("click", startBrick);
+  function movePaddleTo(clientX){
+    var rect = bCanvas.getBoundingClientRect();
+    var x = (clientX - rect.left) * (320 / rect.width);
+    paddle.x = Math.max(0, Math.min(320 - paddle.w, x - paddle.w/2));
+    if (!bRaf) drawBrick();
+  }
+  bCanvas.addEventListener("pointerdown", function(e){ movePaddleTo(e.clientX); });
+  bCanvas.addEventListener("pointermove", function(e){ if (e.buttons || e.pointerType === "touch") movePaddleTo(e.clientX); });
+  document.addEventListener("keydown", function(e){
+    if (overlay.hidden) return;
+    if (e.key === "ArrowLeft"){ keys.left = true; if (!$("arcBrick").hidden) e.preventDefault(); }
+    if (e.key === "ArrowRight"){ keys.right = true; if (!$("arcBrick").hidden) e.preventDefault(); }
+    if (!$("arcSnake").hidden){
+      if (e.key === "ArrowUp"){ setDir(0,-1); e.preventDefault(); }
+      if (e.key === "ArrowDown"){ setDir(0,1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") setDir(-1,0);
+      if (e.key === "ArrowRight") setDir(1,0);
+    }
+  });
+  document.addEventListener("keyup", function(e){
+    if (e.key === "ArrowLeft") keys.left = false;
+    if (e.key === "ArrowRight") keys.right = false;
+  });
+  resetBricks(); resetBall(); drawBrick();
+
+  /* ---- 记忆翻牌 ---- */
+  var MEM = ["🍳","🥟","🍜","🥐","🍓","🧀","🥞","🍰"];
+  var memOpen = [], memMoves = 0, memMatched = 0, memLock = false;
+  function startMemory(){
+    var deck = MEM.concat(MEM);
+    for (var i=deck.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+    }
+    memOpen = []; memMoves = 0; memMatched = 0; memLock = false;
+    var grid = $("memGrid"); grid.innerHTML = "";
+    deck.forEach(function(emo){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "mem-card"; b.textContent = "🐰";
+      b.setAttribute("aria-label", "翻开这张牌");
+      b.addEventListener("click", function(){
+        if (memLock || b.classList.contains("open")) return;
+        b.classList.add("open"); b.textContent = emo;
+        memOpen.push({el:b, emo:emo});
+        if (memOpen.length === 2){
+          memMoves++;
+          if (memOpen[0].emo === memOpen[1].emo){
+            memOpen.forEach(function(o){ o.el.classList.add("done"); });
+            memMatched++; memOpen = [];
+            $("memScore").textContent = memMatched === MEM.length ?
+              ("🏆 全部配对成功！一共翻了 " + memMoves + " 次，记忆力超棒！") :
+              ("🎉 配对成功！已配对 " + memMatched + " / " + MEM.length + " · 翻了 " + memMoves + " 次");
+          } else {
+            memLock = true;
+            var pair = memOpen; memOpen = [];
+            $("memScore").textContent = "🙈 不一样，记住它们的位置哦 · 翻了 " + memMoves + " 次";
+            setTimeout(function(){
+              pair.forEach(function(o){ o.el.classList.remove("open"); o.el.textContent = "🐰"; });
+              memLock = false;
+            }, 750);
+          }
+        }
+      });
+      grid.appendChild(b);
+    });
+    $("memScore").textContent = "翻开两张一样的早餐，就配对成功";
+  }
+  $("memStart").addEventListener("click", startMemory);
+  startMemory();
+
+  /* ================= ⑤ 随机无用按钮 ================= */
+  var uselessCount = 0, uselessTimers = [];
+  var FACTS = [
+    ["🍯","冷知识：蜂蜜几乎永远不会变质","考古学家在古埃及墓里发现的蜂蜜，过了几千年还能吃。"],
+    ["🐙","冷知识：章鱼有三颗心脏","两颗负责把血送到鳃，一颗负责送到全身。"],
+    ["🍌","冷知识：香蕉是浆果，草莓不是","按植物学的定义，草莓反而被开除浆果籍了。"],
+    ["🦦","冷知识：海獭睡觉时会牵着手","这样就不会在水里漂散啦，是不是很可爱。"],
+    ["🐰","冷知识：兔子开心时会原地蹦高高","这个动作叫 binky，乌萨奇天天都在 binky。"],
+    ["🌕","冷知识：月亮正在慢慢远离地球","每年大约远离 3.8 厘米，和指甲长得差不多快。"]
+  ];
+  var PRAISE = [
+    "你今天也超棒的，乌萨奇认证 💛",
+    "这个按钮没用，但你很有用！",
+    "叮！你的可爱值 +10086 ✨",
+    "乌萨奇说：呀哈——（翻译：你最厉害）",
+    "恭喜你，什么都没发生，但心情变好了对不对？"
+  ];
+  function clearUselessTimers(){
+    uselessTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); });
+    uselessTimers = [];
+  }
+  function uselessShow(big, text, sub, bigClass){
+    var b = $("uselessBig");
+    b.textContent = big;
+    b.className = "useless-big" + (bigClass ? " " + bigClass : "");
+    $("uselessText").textContent = text;
+    $("uselessSub").textContent = sub || "";
+    $("uselessBar").hidden = true;
+  }
+  $("uselessBtn").addEventListener("click", function(){
+    clearUselessTimers();
+    uselessCount++;
+    $("uselessCount").textContent = "已经无用了 " + uselessCount + " 次" +
+      (uselessCount === 10 ? " · 🏅 达成成就：无用大师" :
+       uselessCount === 25 ? " · 👑 达成成就：无用之王" : "");
+    var kind = Math.floor(Math.random()*7);
+    if (kind === 0){
+      var f = FACTS[Math.floor(Math.random()*FACTS.length)];
+      uselessShow(f[0], f[1], f[2]);
+    } else if (kind === 1){
+      uselessShow("⏳","正在把你传送到一个无用的地方…","进度条走完就会到达（大概）");
+      $("uselessBar").hidden = false;
+      var pct = 0, fill = $("uselessBarFill");
+      fill.style.width = "0%";
+      var iv = setInterval(function(){
+        pct += Math.random()*16;
+        if (pct >= 99){
+          pct = 99; clearInterval(iv);
+          $("uselessText").textContent = "卡在 99% 了……";
+          $("uselessSub").textContent = "传送失败，你还在这里。但这里也挺好的 🐰";
+          $("uselessBig").textContent = "🌀";
+        }
+        fill.style.width = pct + "%";
+      }, 220);
+      uselessTimers.push(iv);
+    } else if (kind === 2){
+      uselessShow("🐰","乌萨奇原地转了两圈！","转完什么都没发生，但它很开心。","spin");
+    } else if (kind === 3){
+      var n = 3;
+      uselessShow("⏰","倒计时 " + n + " 秒后有大事发生…","请屏住呼吸（不用真的屏）");
+      var iv2 = setInterval(function(){
+        n--;
+        if (n > 0){ $("uselessText").textContent = "倒计时 " + n + " 秒后有大事发生…"; }
+        else {
+          clearInterval(iv2);
+          uselessShow("🎈","……什么都没发生","但你刚刚期待的样子很可爱。","bounce");
+        }
+      }, 800);
+      uselessTimers.push(iv2);
+    } else if (kind === 4){
+      uselessShow("💛", PRAISE[Math.floor(Math.random()*PRAISE.length)], "——来自一个毫无用处的按钮");
+    } else if (kind === 5){
+      var hands = [["✊","石头"],["✋","布"],["✌️","剪刀"]];
+      var h = hands[Math.floor(Math.random()*3)];
+      uselessShow(h[0], "乌萨奇出了「" + h[1] + "」！", "你出了什么？赢了的话奖励一个呀哈 🐰");
+    } else {
+      var likes = 1000 + uselessCount * 7 + Math.floor(Math.random()*50);
+      uselessShow("❤️","你给乌萨奇点了一个赞","乌萨奇现在的赞数：" + likes + "（还在涨）","bounce");
+    }
+  });
 })();
 </script>
 </body>
