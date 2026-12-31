@@ -897,6 +897,14 @@ window.addEventListener("beforeinstallprompt", function(e){
   }
   .ub-story .ub-story-lab{font-size:13px;font-weight:900;color:var(--accent);margin:0 0 7px}
   .ub-story p{margin:0;font-size:15.5px;line-height:1.85;font-weight:600}
+  /* 开发者署名：手写风小字，低调藏在灵感卡片右下角 */
+  .ub-story .ub-sign{
+    margin:9px 2px 0;text-align:right;font-size:13.5px;line-height:1.4;font-weight:500;
+    font-style:italic;letter-spacing:.05em;color:var(--muted);opacity:.85;
+    font-family:"Snell Roundhand","Segoe Script","Bradley Hand","Comic Sans MS",cursive;
+    transform:rotate(-1.6deg);transform-origin:right center;
+  }
+  .ub-story .ub-sign .ub-sign-star{font-size:11px;color:var(--accent);opacity:.75}
   .ub-sec-lab{margin:18px 2px 9px;font-size:15px;font-weight:900}
   .ub-features{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .ub-feature{
@@ -1697,6 +1705,7 @@ window.addEventListener("beforeinstallprompt", function(e){
       <div class="ub-story">
         <p class="ub-story-lab">💛 这个网站的开发灵感</p>
         <p>她每天总不知道吃什么，于是我就亲手给她开发了这个网站。部署过程中灵感不断，又陆续加上了很多有趣的功能。</p>
+        <p class="ub-sign">— crafted by Mr. Z. Huang <span class="ub-sign-star" aria-hidden="true">✦</span></p>
       </div>
 
       <p class="ub-sec-lab">🗓️ 每次更新，都记在这里</p>
