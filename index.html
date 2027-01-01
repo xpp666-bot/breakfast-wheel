@@ -1699,7 +1699,7 @@ window.addEventListener("beforeinstallprompt", function(e){
 
   /* ---------- UI 动效体系（原生 CSS，transform/opacity 为主，微信流畅优先） ----------
      统一缓动：按压快速 ease-out、出现轻微过冲弹簧、转盘长尾减速。
-     不用毛玻璃/液态玻璃/粒子雨/鼠标跟随/常驻循环，动画都是一次性的。 */
+     不用毛玻璃/粒子雨/鼠标跟随/常驻循环，动画都是一次性的。 */
   :root{
     --ease-press:cubic-bezier(.2,.7,.3,1);
     --ease-spring:cubic-bezier(.34,1.38,.42,1);
@@ -1779,7 +1779,7 @@ window.addEventListener("beforeinstallprompt", function(e){
 
   /* ============================================================
      拼贴卡片 UI 改版（2027-01-02）：浅色拼贴 + 紫色强调
-     白/浅灰底、大圆角卡片、柔和阴影、胶囊导航、液态玻璃透镜、
+     白/浅灰底、大圆角卡片、柔和阴影、胶囊导航、
      百分比圆环、紫色开关、拖拽列表、贝塞尔曲线、音乐波形。
      原生 CSS/少量 JS；backdrop-filter 只用在小面积玻璃件上并有实色兜底；
      常驻动画离屏暂停（JS IntersectionObserver），尊重 reduced-motion。
@@ -1837,7 +1837,7 @@ window.addEventListener("beforeinstallprompt", function(e){
   .bento-nav button.on{color:#fff}
   .bento-nav button:active{transform:scale(.94)}
 
-  /* ---- Hero 标题块 + 爱心点赞 + 液态玻璃透镜 ---- */
+  /* ---- Hero 标题块 + 爱心点赞 ---- */
   .hero-title{position:absolute;left:12px;top:12px;z-index:4;max-width:62%;
     background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.9);border-radius:20px;
     padding:10px 14px 9px;box-shadow:0 8px 24px rgba(76,29,149,.16);
@@ -1862,29 +1862,6 @@ window.addEventListener("beforeinstallprompt", function(e){
     animation:like-fly .9s var(--ease-out) forwards}
   @keyframes like-fly{0%{opacity:0;transform:translate(0,0) scale(.5)}
     20%{opacity:1}100%{opacity:0;transform:translate(var(--lx,0px),-52px) scale(1.2) rotate(var(--lr,0deg))}}
-  /* 液态玻璃透镜：只盖一小块壁纸，渐变高光+边缘折射感伪造，backdrop 只限这一块 */
-  .glass-lens{position:absolute;z-index:4;left:56%;top:64px;width:132px;height:56px;
-    border-radius:999px;border:1.5px solid rgba(255,255,255,.85);cursor:grab;
-    touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
-    background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,rgba(196,181,253,.28) 80%,rgba(255,255,255,.30));
-    -webkit-backdrop-filter:blur(5px) saturate(1.7) brightness(1.1);
-    backdrop-filter:blur(5px) saturate(1.7) brightness(1.1);
-    box-shadow:inset 0 1.5px 2px rgba(255,255,255,.95),inset 0 -8px 14px rgba(124,58,237,.20),
-      inset 8px 0 14px rgba(255,255,255,.35),inset -8px 0 14px rgba(240,125,46,.18),
-      0 12px 28px rgba(76,29,149,.28);
-    display:flex;align-items:center;justify-content:center;gap:5px;
-    color:#4c1d95;font-size:12.5px;font-weight:900;letter-spacing:.4px;
-    text-shadow:0 1px 6px rgba(255,255,255,.9);
-    transition:transform .45s var(--ease-spring)}
-  .glass-lens::before{content:"";position:absolute;left:14px;top:7px;width:52px;height:15px;
-    border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
-    transform:rotate(-9deg);pointer-events:none}
-  .glass-lens::after{content:"";position:absolute;inset:2.5px;border-radius:999px;pointer-events:none;
-    border:1px solid rgba(255,255,255,.55);
-    box-shadow:inset 0 0 0 1px rgba(124,58,237,.10)}
-  .glass-lens.dragging{cursor:grabbing;transition:none;transform:scale(1.07)}
-  .glass-lens .lens-dot{flex:none;width:9px;height:9px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#fff,#c4b5fd 65%,#7c3aed)}
   .clock{border-radius:20px;background:rgba(255,255,255,.92);
     -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
 
@@ -2053,18 +2030,66 @@ window.addEventListener("beforeinstallprompt", function(e){
   .gm-overlay{background:#faf7ff}
 
   @media (max-width:380px){
-    .glass-lens{width:118px;height:50px;font-size:11.5px;top:58px}
     .hero-title{max-width:58%;padding:8px 11px}
     .ring-wrap,.ring-wrap svg{width:92px;height:92px}
     .wb-temp .wb-num{font-size:36px}
     .bento-nav button{font-size:14px}
   }
   @media (prefers-reduced-motion:reduce){
-    .bento-nav .nav-pill,.tab-pill,.ring-prog,.dex-fill,.nf-col,.glass-lens,
+    .bento-nav .nav-pill,.tab-pill,.ring-prog,.dex-fill,.nf-col,
     .gx-toggle::after,.ui-switch::after{transition:none}
     .game-entry.inview::after,.like-btn.pop svg,.like-burst,
     .wave-player.playing .wave-bars i{animation:none}
     .ui-spinner,.visit-state:not(.err)::before{animation-duration:2.4s}
+  }
+
+  /* ---------- 全屏沉浸：画面铺满整个视口，按键贴底 ----------
+     顶栏改成半透明悬浮薄条，不再挤占画面高度；卡片去掉圆角框和大边距。
+     雪橇画面整幅铺开，HUD 悬浮在顶部，按键贴左右下角（双手拇指位）。 */
+  .gx-fs-bar{position:absolute;top:0;left:0;right:0;z-index:30;gap:8px;
+    padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) 6px calc(10px + env(safe-area-inset-left,0px));
+    background:transparent;border-bottom:0;pointer-events:none}
+  .gx-fs-title{flex:0 1 auto;font-size:13.5px;padding:7px 13px;border-radius:999px;
+    background:rgba(18,28,24,.48);border:1px solid rgba(255,255,255,.22)}
+  .gx-fs-seg{margin-left:auto;pointer-events:auto;background:rgba(18,28,24,.48);
+    border:1px solid rgba(255,255,255,.3)}
+  .gx-fs-seg button{padding:5px 10px;font-size:12.5px;min-height:32px}
+  .gx-fs-exit{pointer-events:auto;padding:6px 13px;font-size:13px;min-height:36px;min-width:0;
+    background:rgba(217,93,57,.94)}
+  .gx-fs-body{padding:0}
+  .gx-fs .gm-card{border-radius:0;border:0;
+    padding:54px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gx-fs canvas{border-radius:10px}
+  /* 雪橇：3D 画面铺满，HUD/开始键/蓄力条悬浮，按键贴底 */
+  .gx-fs .santa-card{padding:0;overflow:hidden;background:#0d1626}
+  .gx-fs.land .gm-card.santa-card.gx-has-canvas{padding:0}
+  .gx-fs .santa-card .gx-stagewrap{position:absolute;inset:0;margin:0;order:0}
+  .gx-fs .santa-card canvas{width:100%;height:100%;border:0;border-radius:0;margin:0}
+  .gx-fs .santa-vignette{border-radius:0}
+  .gx-fs .santa-hud{position:absolute;z-index:7;pointer-events:none;margin:0;
+    top:calc(50px + env(safe-area-inset-top,0px));left:8px;right:8px}
+  .gx-fs .santa-card .gx-pop{top:124px}
+  .gx-fs.land .santa-card .gx-pop{top:92px}
+  .gx-fs .santa-card .gm-actions{position:absolute;z-index:7;margin:0;left:50%;
+    transform:translateX(-50%);flex-wrap:nowrap;
+    bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gx-fs .santa-card .gm-actions .gm-btn{min-height:36px;padding:7px 16px;font-size:13.5px;
+    white-space:nowrap}
+  .gx-fs .santa-charge{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gx-fs.land .santa-charge{bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gx-fs .santa-keys{left:calc(10px + env(safe-area-inset-left,0px));
+    right:calc(10px + env(safe-area-inset-right,0px));
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .gx-fs .santa-key{width:68px;min-height:74px;border-radius:20px}
+  .gx-fs .santa-key.throw{width:84px}
+  .gx-fs .santa-key b{font-size:16px}
+  .gx-fs.land .santa-key{width:78px;min-height:70px}
+  .gx-fs.land .santa-key.throw{width:94px}
+  @media (max-width:430px){
+    .gx-fs .santa-key{width:62px;min-height:72px}
+    .gx-fs .santa-key.throw{width:76px}
+    .gx-fs.land .santa-key{width:74px;min-height:68px}
+    .gx-fs.land .santa-key.throw{width:90px}
   }
 </style>
 </head>
@@ -2091,10 +2116,6 @@ window.addEventListener("beforeinstallprompt", function(e){
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart-path" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>
       <span id="likeCount">0</span>
     </button>
-    <div class="glass-lens" id="glassLens" role="button" tabindex="0"
-      aria-label="液态玻璃透镜，可以拖动它在壁纸上移动，点一下它会跳到别的位置">
-      <span class="lens-dot" aria-hidden="true"></span><span>液态玻璃 · 拖我</span>
-    </div>
     <div class="clock">
       <span class="label">北京时间</span>
       <span class="date" id="clockDate">—</span>
@@ -3092,9 +3113,10 @@ window.addEventListener("beforeinstallprompt", function(e){
         <li><span class="ub-log-date">2027-01-01</span><b>小屋加固防护</b> <span class="ub-log-sub">—— 我给小屋上了几把锁：外面来的内容一律当纯文字显示，访问记录防刷屏，页面只连它该连的几个地方。转盘、天气、游戏照常玩，放心啦。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>动效更丝滑</b> <span class="ub-log-sub">—— 我重新设计了小屋的动效：按钮按下去快速收紧、松开弹簧回弹，卡片和面板轻轻浮现，转盘减速拖长尾巴，标题逐字出现，小八拖到边缘松手会吸附过去。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>删掉赛车 + 雪橇大改</b> <span class="ub-log-sub">—— 我删掉了不满意的赛车游戏，游戏厅变成十一款。圣诞雪橇我改成写实雪夜：雪地车辙、暖窗木屋、积雪松林、雾气雪山和极光星空；操控也改成双手——左手转向、右手加速/跳跃/蓄力扔礼物，两只手同时按互不打架。</span></li>
-        <li><span class="ub-log-date">2027-01-02</span><b>界面拼贴大改版</b> <span class="ub-log-sub">—— 我想到把界面做成拼贴卡片：一眼就能看出来。顶部多了胶囊导航，选中胶囊会弹簧滑动；首屏是拼贴卡片，壁纸上有标题块、爱心点赞和一块能拖动的液态玻璃，下面是本周打卡百分比圆环和天气速览卡；全站换成紫色配奶油蜜桃底，大圆角卡片加柔和阴影。游戏厅开关、音乐波形、工具卡拖拽排序、动效曲线小卡也都加上了。</span></li>
+        <li><span class="ub-log-date">2027-01-02</span><b>界面拼贴大改版</b> <span class="ub-log-sub">—— 我想到把界面做成拼贴卡片：一眼就能看出来。顶部多了胶囊导航，选中胶囊会弹簧滑动；首屏是拼贴卡片，壁纸上有标题块和爱心点赞，下面是本周打卡百分比圆环和天气速览卡；全站换成紫色配奶油蜜桃底，大圆角卡片加柔和阴影。游戏厅开关、音乐波形、工具卡拖拽排序、动效曲线小卡也都加上了。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>天气闪动修复 + 小米小屋</b> <span class="ub-log-sub">—— 我把天气温度数字一直跳动闪动的问题修好了：现在真实数据到了只滚一次就停稳，数据没变绝不重滚；还没定位好时稳稳显示加载状态，失败会停下转圈、写清原因，点天气速览卡就能直接重新定位。右上角标题也改成「小米小屋」啦。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>文案大扫除</b> <span class="ub-log-sub">—— 我把更新日志和各处介绍重新写了一遍，都记成我自己的灵感和想法，看着更像我的小屋啦。</span></li>
+        <li><span class="ub-log-date">2027-01-02</span><b>全屏铺满 + 按键贴底</b> <span class="ub-log-sub">—— 我发现圣诞雪橇全屏时画面被装在圆角框里、按键横在中间挡视线，就把全屏改成画面真正铺满整个屏幕，顶部只留一条半透明小悬浮条；左转/右转/加速/跳跃/扔礼物全部挪到最底部左右两角，手指自然握着就能按。主页那块没什么用的玻璃透镜我也拿掉了，首屏更清爽。</span></li>
       </ol>
 
       <p class="ub-sec-lab">🧭 全部功能，点一下就带你过去</p>
@@ -7319,7 +7341,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     var isSanta = fsCard.classList.contains("santa-card");
     fsCard.querySelectorAll("canvas").forEach(function(cv){
       if (!cv.offsetHeight) return; /* 隐藏的页签先不管，切过去时再适配 */
-      var others = 24; /* 卡片上下内边距 */
+      var others = 68; /* 悬浮顶栏净空 + 卡片上下内边距 */
       (function add(el){
         for (var i = 0; i < el.children.length; i++){
           var c = el.children[i];
@@ -7334,14 +7356,17 @@ window.addEventListener("beforeinstallprompt", function(e){
       var availW = fsCard.clientWidth - 28;
       var availH = fsBody.clientHeight - others - 10;
       if (isSanta){
-        /* 雪橇：画面整幅铺开（横竖屏都一样），按键浮在左右下角双手操作；
-           宽高比放宽到 0.58~2.35，3D 相机按实际尺寸适配，竖屏也能看清纵深 */
-        availW = fsCard.clientWidth - 20;
-        availH = fsBody.clientHeight - others - 6;
+        /* 雪橇：画面铺满整个视口（横竖屏都一样，无白边无圆角框），
+           按键贴左右下角双手操作；3D 相机每帧按实际宽高比适配不拉伸。
+           2D 兜底画面是固定 720x420，按比例装进视口避免变形。 */
+        availW = fsBody.clientWidth;
+        availH = fsBody.clientHeight;
         if (availW < 60 || availH < 60) return;
         var sw = availW, sh = availH;
-        if (sw / sh > 2.35) sh = sw / 2.35;
-        if (sw / sh < 0.58) sw = sh * 0.58;
+        if (!cv.classList.contains("gx-3d")){
+          if (sw / sh > 720 / 420) sw = sh * 720 / 420;
+          else sh = sw * 420 / 720;
+        }
         sw = Math.floor(sw); sh = Math.floor(sh);
         if (Math.abs((parseFloat(cv.style.width) || 0) - sw) < 2 &&
             Math.abs((parseFloat(cv.style.height) || 0) - sh) < 2) return;
@@ -7352,7 +7377,7 @@ window.addEventListener("beforeinstallprompt", function(e){
       if (fsStage.classList.contains("land")){
         /* 横屏左右布局：右边留 242px 按键列，画面用满高度 */
         availW = fsCard.clientWidth - 28 - 242 - 14;
-        availH = fsBody.clientHeight - 34 - (cv.closest && cv.closest(".arc-pane") ? 58 : 0);
+        availH = fsBody.clientHeight - 68 - (cv.closest && cv.closest(".arc-pane") ? 58 : 0);
       }
       if (availW < 60) return;
       if (availH < 60) availH = 60;
@@ -13119,7 +13144,7 @@ window.addEventListener("beforeinstallprompt", function(e){
 })();
 </script>
 <script>
-/* 拼贴卡片 UI 驱动：胶囊导航/透镜/圆环/拖拽/曲线/波形。
+/* 拼贴卡片 UI 驱动：胶囊导航/圆环/拖拽/曲线/波形。
    原生实现；常驻动画离屏或切后台暂停；尊重 prefers-reduced-motion。 */
 (function(){
   "use strict";
@@ -13213,60 +13238,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     }).observe(toolsSection, { attributes: true, attributeFilter: ["hidden"] });
   }
 
-  /* ---------- 液态玻璃透镜：拖动 / 点按跳位 ---------- */
-  var hero = $("heroCard"), lens = $("glassLens");
-  if (hero && lens){
-    var lensPos = null, drag = null, hopIdx = 0;
-    var hops = [[0.56, 0.30], [0.08, 0.52], [0.62, 0.55], [0.30, 0.16]];
-    function lensClamp(x, y){
-      var maxX = Math.max(4, hero.clientWidth - lens.offsetWidth - 4);
-      var maxY = Math.max(4, hero.clientHeight - lens.offsetHeight - 64);
-      return [Math.min(Math.max(4, x), maxX), Math.min(Math.max(4, y), maxY)];
-    }
-    function lensPlace(x, y){
-      var p = lensClamp(x, y);
-      lensPos = p;
-      lens.style.left = p[0] + "px";
-      lens.style.top = p[1] + "px";
-    }
-    /* 初始位置按比例落位（CSS 的 left/top 只是无 JS 时的兜底） */
-    lensPlace(hero.clientWidth * 0.56, hero.clientHeight * 0.30);
-    lens.addEventListener("pointerdown", function(e){
-      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY,
-               ox: lensPos[0], oy: lensPos[1], moved: false };
-      try { lens.setPointerCapture(e.pointerId); } catch (err) {}
-      lens.classList.add("dragging");
-      e.preventDefault();
-    });
-    lens.addEventListener("pointermove", function(e){
-      if (!drag || e.pointerId !== drag.id) return;
-      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-      if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
-      if (drag.moved) lensPlace(drag.ox + dx, drag.oy + dy);
-    });
-    function lensEnd(e){
-      if (!drag || e.pointerId !== drag.id) return;
-      var wasDrag = drag.moved;
-      drag = null;
-      lens.classList.remove("dragging");
-      if (!wasDrag){
-        hopIdx = (hopIdx + 1) % hops.length;
-        lensPlace(hero.clientWidth * hops[hopIdx][0], hero.clientHeight * hops[hopIdx][1]);
-      }
-    }
-    lens.addEventListener("pointerup", lensEnd);
-    lens.addEventListener("pointercancel", lensEnd);
-    lens.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        hopIdx = (hopIdx + 1) % hops.length;
-        lensPlace(hero.clientWidth * hops[hopIdx][0], hero.clientHeight * hops[hopIdx][1]);
-      }
-    });
-    window.addEventListener("resize", function(){
-      if (lensPos) lensPlace(lensPos[0], lensPos[1]);
-    });
-  }
+  var hero = $("heroCard");
 
   /* ---------- 爱心点赞 ---------- */
   var likeBtn = $("likeBtn"), likeCount = $("likeCount"), likes = 0;
