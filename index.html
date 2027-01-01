@@ -1519,6 +1519,93 @@ window.addEventListener("beforeinstallprompt", function(e){
   .gx-fs.land .hill-card .gm-btn{min-height:46px;padding:10px 14px;font-size:14px}
   @media (prefers-reduced-motion:reduce){.hill-fuel-track i.low{animation:none}}
 
+
+  /* ---------- 游戏厅去塑料感：哑光纸面 + 墨绿/柿子色，扁平无高光 ----------
+     之前的紫粉橙渐变、立体硬阴影、卡片入场动画全部撤掉：
+     画面更耐看，微信里重绘也轻得多，不容易卡。 */
+  .game-entry{background:#24352e;box-shadow:0 10px 26px rgba(36,53,46,.28);border-radius:18px}
+  .game-entry .ge-go{background:transparent;border:1px solid rgba(255,255,255,.45)}
+  .ge-mascot,.gm-top-mascot{background:#f6e7d2;border:1px solid rgba(255,255,255,.5);box-shadow:none}
+  .gm-overlay{background:#f3efe7}
+  .gm-topbar{background:#24352e;box-shadow:none;border-bottom:1px solid rgba(0,0,0,.18)}
+  .gm-close{background:transparent;border:1px solid rgba(255,255,255,.45)}
+  .gm-overlay:not([hidden]) .gm-grid>.gm-card{animation:none}
+  .gm-card{background:#fffdf8;border:1px solid #e6ddcf;border-radius:18px;
+    box-shadow:0 1px 2px rgba(74,58,40,.05),0 10px 28px rgba(74,58,40,.07)}
+  .gm-head h3{letter-spacing:.2px;color:#33302a}
+  .gm-badge{background:#f1eadd;border:1px solid #e2d5bf;color:#8a6a45}
+  .gm-intro{color:#8b7f6e}
+  .gm-btn{background:#d95d39;box-shadow:none;border-radius:14px;transition:transform .1s ease,background .12s ease}
+  .gm-btn:active{transform:scale(.97);filter:none;box-shadow:none;background:#c94f2e}
+  .gm-btn.ghost{background:#fffdf8;border:1px solid #ddd2bf;color:#7a6748}
+  .gm-overlay canvas{border-radius:14px;border:1px solid #e6ddcf;box-shadow:none}
+  /* 大厅：墨绿哑光，不再紫粉渐变 */
+  .gx-hub{background:#24352e}
+  .gx-hub .gm-head h3{color:#fff}
+  .gx-hub .gm-badge{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#f0d9ae}
+  .gx-stat,.gx-challenge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:14px;box-shadow:none}
+  .gx-challenge{border-style:dashed;border-color:rgba(240,217,174,.55)}
+  .gx-challenge.done{border-color:#8fc7a8;background:rgba(143,199,168,.14)}
+  .gx-badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+  .gx-badge.on{background:rgba(240,217,174,.16);border-color:#d9b877;box-shadow:none}
+  .gx-toggle{background:transparent;border:1px solid rgba(255,255,255,.35)}
+  .gx-toast{color:#f0d9ae}
+  /* HUD：浅底小字，不再胶囊描边 */
+  .gx-hud span,.cr-hud span,.hill-hud>span{background:#f4eee1;border:0;border-radius:9px;
+    padding:5px 11px;box-shadow:none;color:#5d5242}
+  /* 按键：扁平纯色，按下只轻微缩小，不再立体硬阴影/高光 */
+  .gx-move button,.cr-pad button,.td-pedal,.hill-pedal,.arc-pad button,.gx-cell,.mem-grid button{
+    box-shadow:none;transition:transform .1s ease,background .12s ease}
+  .gx-move button{background:#d95d39;border-radius:14px}
+  .gx-move button:active,.cr-pad button:active,.td-pedal:active,.td-brake:active,
+  .hill-pedal:active,.hill-pedal.hit,.arc-pad button:active,.gx-cell:active,.mem-grid button:active{
+    transform:scale(.96);filter:none;box-shadow:none}
+  .cr-pad button{background:#4e7d63;border-radius:14px}
+  .td-pedal.left{background:#d95d39}.td-pedal.right{background:#4e7d63}
+  .td-pedal{border-radius:14px}.td-brake{border-radius:14px;border:1px solid #ddd2bf}
+  .hill-pedal{border-radius:14px}
+  .hill-pedal.brake{background:#b8503f}.hill-pedal.gas{background:#4e7d63}
+  .arc-pad button{background:#f4eee1;border:1px solid #e2d5bf;color:#7a6748;border-radius:12px}
+  .gx-mode,.td-level,.arc-tab{background:#fffdf8;border:1px solid #ddd2bf;color:#8b7f6e;
+    transition:background .12s ease,color .12s ease}
+  .gx-mode.on,.td-level.on,.arc-tab.on{background:#24352e;border-color:#24352e;color:#fff;box-shadow:none}
+  .gx-tower{background:#fffdf8;border:1px solid #ddd2bf;border-radius:13px;transition:border-color .12s ease}
+  .gx-tower.on{border-color:#d95d39;background:#fdf1e7;box-shadow:none}
+  .gx-cell{background:#faf5ea;border:1px solid #e6ddcf;border-radius:11px}
+  .gx-cell.sel{animation:none;border-color:#d95d39;background:#fdf1e7;box-shadow:0 0 0 2px rgba(217,93,57,.45)}
+  .mem-card{background:#7d9b87;border-radius:12px}
+  .mem-card.open{background:#f4eee1}.mem-card.done{background:#dcebe0}
+  .mix-big{background:#f6e7d2;box-shadow:none;filter:none}
+  .mix-big .mb-b{filter:none}
+  .tap-stage{background:#24352e}
+  .tap-cat,.tap-buddy{filter:none}
+  .tap-combo{color:#f0d9ae;text-shadow:none}
+  .tap-hint{text-shadow:none}
+  .useless-stage{background:#f4eee1}
+  .useless-big{animation:none;filter:none}
+  .td-progress i,.useless-bar i{animation:none;background:#7d9b87}
+  .td-tilt-track{background:#eee4d0;border:1px solid #e2d5bf}
+  .hill-garage{background:#24352e;border-radius:18px;box-shadow:none}
+  .hill-buy{background:#e9c46a;box-shadow:none;color:#5d4a1f}
+  .hill-item.on,.hill-veh.on{border-color:#e9c46a;background:rgba(233,196,106,.14);box-shadow:none}
+  .hill-ach.on{border-color:#e9c46a;background:rgba(233,196,106,.12)}
+  /* 全屏舞台：纯色墨绿底 + 纸面卡片，不再紫色径向渐变和大投影 */
+  .gx-fs{background:#1f2a25}
+  .gx-fs-bar{background:#1f2a25;border-bottom:1px solid rgba(255,255,255,.12)}
+  .gx-fs .gm-card{box-shadow:none;animation:none}
+  .gx-fs-btn{background:#24352e;box-shadow:none;border:1px solid #3c554a;transition:transform .1s ease}
+  .gx-fs-btn:active{transform:scale(.94);filter:none}
+  .gx-fs-seg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28)}
+  .gx-fs-seg button.on{background:#f4eee1;color:#24352e}
+  .gx-fs-exit{background:#d95d39;border:0;min-width:76px}
+  /* 全屏/游戏厅打开时，藏起背景小助手并停掉其动画，省电不抢帧 */
+  body.gm-locked .usagi-buddy{visibility:hidden}
+  body.gx-fs-open .gm-scroll{visibility:hidden}
+  @media (prefers-reduced-motion:reduce){
+    .gx-move button,.cr-pad button,.td-pedal,.hill-pedal,.arc-pad button,.gx-cell{transition:none}
+  }
+
   /* ---------- 更多小工具（奶茶转盘 / 倒数日 / 纠结终结者） ---------- */
   .tools-entry{background:linear-gradient(120deg,#1a936f,#2f9e8f 45%,#f07d2e);box-shadow:0 8px 22px rgba(26,147,111,.32)}
   .tools-topbar{background:linear-gradient(120deg,#1a936f,#2f9e8f 45%,#f07d2e);box-shadow:0 4px 16px rgba(26,147,111,.3)}
@@ -2546,6 +2633,7 @@ window.addEventListener("beforeinstallprompt", function(e){
         <li><span class="ub-log-date">2027-01-02</span><b>游戏厅 2.0 大升级</b> <span class="ub-log-sub">—— 游戏厅从七款变十款！新来三款完全不同玩法：🧺糯糯接早餐（拼手速、连击翻倍、磁铁慢动作道具，轻松/刺激两种模式）、🍓三餐消消乐（交换消除、连锁爆炸，25步挑战/60秒限时两种模式）、🏰早餐保卫战（塔防！包子炮/面条塔/奶茶炮放塔升级，守10波打蚁后BOSS）。大厅还有星星存钱罐、8枚成就徽章、每天一个今日挑战，音效震动都能开关，还能随机来一局。老游戏全部保留！</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>糯糯登山大冒险</b> <span class="ub-log-sub">—— 新游戏来啦，借鉴滑雪大冒险和登山赛车：糯糯开小车载布丁翻山越岭，程序化山地越跑越陡，捡金币、捡油桶，空中翻跟头 +30 金币。金币能进改装车库升级引擎/轮胎/油箱，给糯糯换红围巾、墨镜、厨师帽、披风、王冠，给小车换六种车漆，还有 8 个成就，金币和进度都存在手机里。风景会随距离变：草原、夕阳、夜晚星空、雪山，相机还会跟随缩放。全屏可选横屏，大踏板按键！</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>游戏全屏 + 可选横屏</b> <span class="ub-log-sub">—— 十一款游戏都能全屏玩啦！每款游戏右上角点「⛶ 全屏玩」，画面占满手机屏幕，里面的按键全部放大。默认竖屏，顶部有「竖屏 / 横屏」开关，自己选，横屏时画面会自动转过来，手机锁着竖屏也能横着玩。打砖块还补上了左右移动按键。画面也一起精致化了：卡片入场动画、大按键立体按压手感、HUD 胶囊、画布投影，全屏顶栏是玻璃质感的。</span></li>
+        <li><span class="ub-log-date">2027-01-02</span><b>全屏卡死修复 + 去塑料感</b> <span class="ub-log-sub">—— 全屏按钮在微信里点不动、页面卡住的问题修好了：微信里不再调用会卡死的原生全屏接口，按钮改成按下立刻响应，退出键也更醒目。游戏厅同时换了哑光质感：紫粉渐变和立体塑料按钮撤掉，换成墨绿顶栏、纸面卡片和扁平按键，看着更高级，滑动也更轻。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>游戏厅换新主人</b> <span class="ub-log-sub">—— 游戏厅迎来两位原创小伙伴：奶油小猫糯糯🐱和焦糖小熊布丁🐻！糯糯接早餐、糯糯过马路、双人送货、点点音游、密室逃脱、无用按钮全都换成它俩陪你玩，十款游戏玩法和星星成就都原样保留。</span></li>
         <li><span class="ub-log-date">2027-01-02</span><b>流畅大优化</b> <span class="ub-log-sub">—— 全面自查了一遍性能：壁纸轮换从 20 张图一起跑动画改成两层交叉淡入淡出、滑出屏幕就停，打开只下两张图；去掉了几处最吃帧的毛玻璃模糊；图片按手机显示尺寸瘦身，下面的板块滑到附近才加载渲染；时钟改成每秒对齐更新，天气改成谁快用谁、不用串行干等，访问记录也不再重复请求。滑动和打开都应该顺滑很多啦。</span></li>
         <li><span class="ub-log-date">2027-01-01</span><b>小屋加固防护</b> <span class="ub-log-sub">—— 给小屋上了几把锁：外面来的内容一律当纯文字显示，塞不进恶意脚本；访问记录防刷屏，怪模怪样的记录会自动过滤掉；页面只连它该连的几个接口，别的网站想往里塞东西也塞不进来。转盘、天气、游戏照常玩，放心啦。</span></li>
@@ -6681,9 +6769,17 @@ window.addEventListener("beforeinstallprompt", function(e){
 
   /* ================= 游戏全屏模式：默认竖屏，横屏可选开关 =================
      点每款游戏右上角「⛶ 全屏玩」：把这张卡片搬进全屏舞台（状态/监听全保留），
-     顶部可切换竖屏/横屏。能真全屏就真全屏（安卓 Chrome 还能锁方向）；
-     微信/iPhone 锁不了方向时，选横屏就把画面旋转 90°，手机锁竖屏也能横着玩。 */
+     顶部可切换竖屏/横屏。
+     【卡死修复】微信 / iPhone 里绝不调用原生 requestFullscreen 和方向锁定——
+     那两个接口在微信 webview 里会让页面卡住没反应；舞台本身已是 fixed 占满
+     屏幕，视觉上就是全屏。安卓 Chrome 等支持的环境才尝试真全屏，且不传
+     options 参数（部分 webview 传参会抛错）。
+     【没反应修复】全屏/退出/横竖屏按钮改用 pointerdown 立即响应，不等 click——
+     手指稍有滑动时 click 会被防拖动的 touchmove 拦截吞掉，看起来像没反应。 */
   var fsCard = null, fsHome = null, fsPref = "portrait", fsNative = false, fsBtnBack = null;
+  var fsLastW = 0, fsLastH = 0, fsResizeTimer = 0;
+  var fsNoNative = /MicroMessenger|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    !document.fullscreenEnabled;
   window.__gxRotated = false;
   /* 旋转时把屏幕坐标换算回画面坐标，拖动/点按位置才不会错位 */
   window.__gxPoint = function(el, cx, cy){
@@ -6692,6 +6788,20 @@ window.addEventListener("beforeinstallprompt", function(e){
       return { fx:(cy - r.top) / r.height, fy:1 - (cx - r.left) / r.width };
     return { fx:(cx - r.left) / r.width, fy:(cy - r.top) / r.height };
   };
+  /* 按下即响应（pointerdown），click 只作键盘/无指针事件时的兜底，700ms 内去重 */
+  function onTap(el, fn){
+    if (!el) return;
+    var last = 0;
+    el.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      last = Date.now();
+      fn();
+    });
+    el.addEventListener("click", function(){
+      if (Date.now() - last < 700) return;
+      fn();
+    });
+  }
   var fsStage = document.createElement("div");
   fsStage.className = "gx-fs";
   fsStage.hidden = true;
@@ -6717,16 +6827,13 @@ window.addEventListener("beforeinstallprompt", function(e){
     if (!fsCard) return;
     fsCard.querySelectorAll("canvas").forEach(function(cv){
       if (!cv.offsetHeight) return; /* 隐藏的页签先不管，切过去时再适配 */
-      cv.style.width = ""; cv.style.height = "";
       var others = 24; /* 卡片上下内边距 */
       (function add(el){
         for (var i = 0; i < el.children.length; i++){
           var c = el.children[i];
           if (c === cv) continue;
           if (c.contains(cv)){ add(c); continue; }
-          if (!c.offsetHeight) continue;
-          var cs = getComputedStyle(c);
-          others += c.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+          if (c.offsetHeight) others += c.offsetHeight + 12; /* 高度 + 约一个间距，不读计算样式 */
         }
       })(fsCard);
       var availW = fsCard.clientWidth - 28;
@@ -6739,19 +6846,22 @@ window.addEventListener("beforeinstallprompt", function(e){
       if (availW < 60) return;
       if (availH < 60) availH = 60;
       var ratio = cv.width / cv.height;
-      var w = Math.min(availW, availH * ratio);
-      cv.style.width = Math.floor(w) + "px";
+      var w = Math.floor(Math.min(availW, availH * ratio));
+      if (Math.abs((parseFloat(cv.style.width) || 0) - w) < 2) return; /* 没变就不写，避免反复排版 */
+      cv.style.width = w + "px";
       cv.style.height = Math.floor(w / ratio) + "px";
     });
   }
-  function applyFs(){
+  function applyFs(force){
     if (!fsCard) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (!force && Math.abs(vw - fsLastW) < 2 && Math.abs(vh - fsLastH) < 2) return;
+    fsLastW = vw; fsLastH = vh;
     var wantLand = fsPref === "landscape";
-    var deviceLand = window.innerWidth > window.innerHeight;
-    var rotated = deviceLand !== wantLand;
+    var rotated = (vw > vh) !== wantLand;
     window.__gxRotated = rotated;
-    var rotW = rotated ? window.innerHeight : window.innerWidth;
-    var rotH = rotated ? window.innerWidth : window.innerHeight;
+    var rotW = rotated ? vh : vw;
+    var rotH = rotated ? vw : vh;
     fsRot.style.width = rotW + "px";
     fsRot.style.height = rotH + "px";
     fsRot.style.transform = "translate(-50%,-50%)" + (rotated ? " rotate(90deg)" : "");
@@ -6762,7 +6872,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     $("gxFsLand").classList.toggle("on", wantLand);
     $("gxFsPort").setAttribute("aria-pressed", wantLand ? "false" : "true");
     $("gxFsLand").setAttribute("aria-pressed", wantLand ? "true" : "false");
-    if (document.fullscreenElement && screen.orientation && screen.orientation.lock){
+    if (!fsNoNative && document.fullscreenElement && screen.orientation && screen.orientation.lock){
       try {
         var p = screen.orientation.lock(wantLand ? "landscape" : "portrait");
         if (p && p.catch) p.catch(function(){});
@@ -6774,6 +6884,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     if (fsCard) return;
     fsCard = card; fsBtnBack = btn || null;
     fsPref = "portrait"; /* 默认竖屏，横屏由玩家自己在顶部切换 */
+    fsLastW = 0; fsLastH = 0;
     fsHome = document.createComment("gx-fs-home");
     card.parentNode.insertBefore(fsHome, card);
     card.classList.toggle("gx-has-canvas", !!card.querySelector("canvas"));
@@ -6781,19 +6892,21 @@ window.addEventListener("beforeinstallprompt", function(e){
     var h = card.querySelector(".gm-head h3");
     $("gxFsTitle").textContent = h ? h.textContent : "🎮 游戏";
     fsStage.hidden = false;
-    applyFs();
-    try {
-      var req = fsStage.requestFullscreen && fsStage.requestFullscreen({ navigationUI:"hide" });
-      if (req && req.then) req.then(applyFs).catch(function(){});
-      else if (req && req.catch) req.catch(function(){});
-    } catch (err) { /* 微信里不能真全屏也没关系，舞台本身已占满屏幕 */ }
-    var ex = $("gxFsExit"); if (ex) ex.focus({ preventScroll:true });
+    document.body.classList.add("gx-fs-open"); /* 藏起背景列表，少一层重绘 */
+    applyFs(true);
+    if (!fsNoNative && fsStage.requestFullscreen){
+      try {
+        var req = fsStage.requestFullscreen();
+        if (req && req.catch) req.catch(function(){});
+      } catch (err) { /* 不能真全屏也没关系，舞台本身已占满屏幕 */ }
+    }
   }
   function closeFs(){
     if (!fsCard) return;
     var card = fsCard;
     fsCard = null; fsNative = false;
     window.__gxRotated = false;
+    document.body.classList.remove("gx-fs-open");
     card.querySelectorAll("canvas").forEach(function(cv){
       cv.style.width = ""; cv.style.height = "";
     });
@@ -6801,7 +6914,7 @@ window.addEventListener("beforeinstallprompt", function(e){
     if (fsHome && fsHome.parentNode) fsHome.parentNode.removeChild(fsHome);
     fsHome = null;
     fsStage.hidden = true;
-    if (screen.orientation && screen.orientation.unlock){
+    if (!fsNoNative && screen.orientation && screen.orientation.unlock){
       try { screen.orientation.unlock(); } catch (err) {}
     }
     if (document.fullscreenElement && document.exitFullscreen){
@@ -6810,27 +6923,28 @@ window.addEventListener("beforeinstallprompt", function(e){
         if (p && p.catch) p.catch(function(){});
       } catch (err) {}
     }
-    if (fsBtnBack) fsBtnBack.focus({ preventScroll:true });
-    fsBtnBack = null;
   }
-  $("gxFsPort").addEventListener("click", function(){ fsPref = "portrait"; applyFs(); });
-  $("gxFsLand").addEventListener("click", function(){ fsPref = "landscape"; applyFs(); });
-  $("gxFsExit").addEventListener("click", closeFs);
-  /* 切页签/点按钮后画面高度可能变，重新适配画布大小 */
+  onTap($("gxFsPort"), function(){ if (fsPref !== "portrait"){ fsPref = "portrait"; applyFs(true); } });
+  onTap($("gxFsLand"), function(){ if (fsPref !== "landscape"){ fsPref = "landscape"; applyFs(true); } });
+  onTap($("gxFsExit"), closeFs);
+  /* 切页签/点按钮后画面高度可能变，重新适配画布大小（只读高度，很轻） */
   fsBody.addEventListener("click", function(){ requestAnimationFrame(fitFsCanvas); });
-  var fsResizeQueued = false;
+  /* 微信地址栏收放会连发 resize：防抖 + 尺寸没真变就跳过，杜绝排版循环卡死 */
   function queueApplyFs(){
-    if (!fsCard || fsResizeQueued) return;
-    fsResizeQueued = true;
-    requestAnimationFrame(function(){ fsResizeQueued = false; applyFs(); });
+    if (!fsCard) return;
+    clearTimeout(fsResizeTimer);
+    fsResizeTimer = setTimeout(function(){ applyFs(false); }, 150);
   }
   window.addEventListener("resize", queueApplyFs);
-  window.addEventListener("orientationchange", queueApplyFs);
+  window.addEventListener("orientationchange", function(){
+    if (!fsCard) return;
+    clearTimeout(fsResizeTimer);
+    fsResizeTimer = setTimeout(function(){ applyFs(true); }, 250);
+  });
   document.addEventListener("fullscreenchange", function(){
-    if (document.fullscreenElement){ fsNative = true; queueApplyFs(); }
+    if (document.fullscreenElement){ fsNative = true; setTimeout(function(){ applyFs(true); }, 60); }
     else if (fsNative && fsCard){ fsNative = false; closeFs(); } /* 系统手势退全屏 = 退出游戏全屏 */
   });
-  /* 防拖动同样覆盖全屏舞台（舞台在游戏厅浮层里面，已被上面的监听覆盖） */
   /* 每款游戏右上角加「⛶ 全屏玩」按钮（大厅卡片除外） */
   overlay.querySelectorAll(".gm-card:not(.gx-hub)").forEach(function(card){
     var head = card.querySelector(".gm-head");
@@ -6841,9 +6955,10 @@ window.addEventListener("beforeinstallprompt", function(e){
     b.textContent = "⛶ 全屏玩";
     var h = head.querySelector("h3");
     b.setAttribute("aria-label", "全屏玩" + (h ? h.textContent : "这个游戏") + "，可切换竖屏横屏");
-    b.addEventListener("click", function(){ openFs(card, b); });
+    onTap(b, function(){ openFs(card, b); });
     head.appendChild(b);
   });
+
 
   /* ================= ① 文字密室逃脱 ================= */
   var ESC = [
